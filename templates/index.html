@@ -117,15 +117,9 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-grid">
-            <div class="wire-box footer-brand"></div>
-            <div class="wire-box footer-column"></div>
-            <div class="wire-box footer-column"></div>
-            <div class="wire-box footer-column"></div>
-            <div class="wire-box footer-column"></div>
-        </div>
-    </footer>
+    <div id="footer-container">
+        {% include 'footer.html' %}
+    </div>
     <script>
         if (!document.querySelector("#header-container > header")) {
             fetch("/templates/header.html")
@@ -137,6 +131,20 @@
                 })
                 .then((html) => {
                     document.querySelector("#header-container").innerHTML = html;
+                })
+                .catch((error) => console.error(error));
+        }
+
+        if (!document.querySelector("#footer-container > footer")) {
+            fetch("/templates/footer.html")
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Impossible de charger le footer");
+                    }
+                    return response.text();
+                })
+                .then((html) => {
+                    document.querySelector("#footer-container").innerHTML = html;
                 })
                 .catch((error) => console.error(error));
         }
