@@ -1,70 +1,145 @@
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Acceuil - Vicetmel</title>
-
+    <title>Wireframe — Vic &amp; Mel</title>
     <link rel="stylesheet" href="/static/css/style.css">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
 </head>
-
 <body>
-
     <div id="header-container">
-
         {% include 'header.html' %}
+    </div>
 
+    <div class="mobile-drawer">
+        <div class="container mobile-drawer-content">
+            <div class="wire-box mobile-nav-item"></div>
+            <div class="wire-box mobile-nav-item"></div>
+            <div class="wire-box mobile-nav-item"></div>
+            <div class="wire-box mobile-nav-item"></div>
+            <div class="wire-box mobile-promo"></div>
+        </div>
     </div>
 
     <main>
-        <div class="carre-1">
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="wire-box eyebrow-placeholder"></div>
+                    <div class="wire-box title-placeholder"></div>
+                    <div class="wire-box text-placeholder"></div>
+                    <div class="hero-ctas">
+                        <div class="wire-box button-placeholder"></div>
+                        <div class="wire-box button-placeholder"></div>
+                    </div>
+                </div>
+                <div class="wire-box hero-media"></div>
+            </div>
+        </section>
 
-        </div> 
-        <div class="carre-2">
+        <section class="reassurance-section">
+            <div class="container reassurance-grid">
+                <div class="wire-box reassurance-item"></div>
+                <div class="wire-box reassurance-item"></div>
+                <div class="wire-box reassurance-item"></div>
+                <div class="wire-box reassurance-item"></div>
+            </div>
+        </section>
 
-        </div>
+        <section class="products-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="wire-box title-placeholder"></div>
+                    <div class="wire-box button-placeholder"></div>
+                </div>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="wire-box product-image"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-button"></div>
+                    </article>
+                    <article class="product-card">
+                        <div class="wire-box product-image"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-button"></div>
+                    </article>
+                    <article class="product-card">
+                        <div class="wire-box product-image"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-button"></div>
+                    </article>
+                    <article class="product-card">
+                        <div class="wire-box product-image"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-detail"></div>
+                        <div class="wire-box product-button"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="workshop-section">
+            <div class="container workshop-grid">
+                <div class="wire-box workshop-media"></div>
+                <div class="workshop-content">
+                    <div class="wire-box eyebrow-placeholder"></div>
+                    <div class="wire-box title-placeholder"></div>
+                    <div class="wire-box text-placeholder"></div>
+                    <div class="wire-box button-placeholder"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="container story-grid">
+                <div class="story-content">
+                    <div class="wire-box eyebrow-placeholder"></div>
+                    <div class="wire-box title-placeholder"></div>
+                    <div class="wire-box text-placeholder"></div>
+                    <div class="wire-box button-placeholder"></div>
+                </div>
+                <div class="wire-box story-media"></div>
+            </div>
+        </section>
+
+        <section class="reviews-section">
+            <div class="container">
+                <div class="wire-box title-placeholder"></div>
+                <div class="reviews-grid">
+                    <article class="wire-box review-card"></article>
+                    <article class="wire-box review-card"></article>
+                    <article class="wire-box review-card"></article>
+                </div>
+            </div>
+        </section>
     </main>
 
- 
-
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="wire-box footer-brand"></div>
+            <div class="wire-box footer-column"></div>
+            <div class="wire-box footer-column"></div>
+            <div class="wire-box footer-column"></div>
+            <div class="wire-box footer-column"></div>
+        </div>
+    </footer>
     <script>
-
         if (!document.querySelector("#header-container > header")) {
-
             fetch("/templates/header.html")
-
                 .then((response) => {
-
                     if (!response.ok) {
-
                         throw new Error("Impossible de charger le header");
-
                     }
-
                     return response.text();
-
                 })
-
                 .then((html) => {
-
                     document.querySelector("#header-container").innerHTML = html;
-
                 })
-
                 .catch((error) => console.error(error));
-
         }
-
     </script>
-
 </body>
-
 </html>
