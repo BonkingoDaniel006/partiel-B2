@@ -4,207 +4,1425 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accueil — Vic &amp; Mel</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            --bg-cream: #F6F0E4;
+            --bg-cream-alt: #EFE8D9;
+            --bg-white: #FFFFFF;
+            --brown-dark: #543D28;
+            --brown-darker: #3F2D1D;
+            --text-main: #2E261E;
+            --text-muted: #6C6155;
+            --gold-accent: #C79A5B;
+            --border-light: rgba(84, 61, 40, 0.16);
+            --border-strong: rgba(84, 61, 40, 0.35);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --container-max: 1180px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.55;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: clamp(18px, 4vw, 48px);
+        }
+
+        /* ================= TYPOGRAPHIE & BOUTONS ================= */
+        .eyebrow {
+            margin: 0 0 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+
+        .eyebrow-light {
+            color: #DFC08E;
+        }
+
+        h1, h2 {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--brown-dark);
+            line-height: 1.12;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 4.3vw, 3.4rem);
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+        }
+
+        .btn-sm {
+            padding: 9px 16px;
+            font-size: 13px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            border-color: var(--brown-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brown-darker);
+            border-color: var(--brown-darker);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brown-dark);
+            border-color: var(--border-strong);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            border-color: var(--brown-dark);
+        }
+
+        .btn-light {
+            background-color: var(--bg-cream);
+            color: var(--brown-dark);
+            border-color: var(--bg-cream);
+        }
+
+        .btn-light:hover {
+            background-color: #FFFFFF;
+        }
+
+        .text-link {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--brown-dark);
+            transition: color 150ms ease;
+        }
+
+        .text-link:hover {
+            color: var(--gold-accent);
+        }
+
+        /* ================= HEADER ================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-inner {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            flex: 0 0 auto;
+            width: 155px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .desktop-nav {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .desktop-nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 2.5vw, 34px);
+        }
+
+        .desktop-nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            white-space: nowrap;
+            transition: color 150ms ease;
+        }
+
+        .desktop-nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        .header-utils {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background-color 150ms ease, color 150ms ease;
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(84, 61, 40, 0.08);
+            color: var(--brown-dark);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 2px;
+            right: 1px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .cart-badge[hidden] {
+            display: none;
+        }
+
+        /* Barre recherche dépliable */
+        .search-bar {
+            border-top: 1px solid var(--border-light);
+            background-color: var(--bg-cream);
+            padding: 12px 0;
+        }
+
+        .search-bar[hidden] {
+            display: none;
+        }
+
+        .search-bar-inner {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 9px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background-color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        /* ================= DRAWER MOBILE ================= */
+        .mobile-drawer {
+            position: fixed;
+            inset: 64px 0 0 0;
+            z-index: 999;
+            background-color: var(--bg-cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+
+        .mobile-drawer[hidden] {
+            display: none;
+        }
+
+        .mobile-drawer-body {
+            padding: 8px 20px 24px;
+        }
+
+        .mobile-nav-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .mobile-nav-link .chevron {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .mobile-drawer-actions {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mobile-action-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 0;
+            border: 0;
+            background: transparent;
+            font-size: 14px;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .mobile-drawer-promo {
+            background-color: var(--bg-cream-alt);
+            border-top: 1px solid var(--border-light);
+            padding: 24px 20px 28px;
+        }
+
+        .mobile-drawer-promo h3 {
+            margin: 0 0 8px;
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--brown-dark);
+        }
+
+        .mobile-drawer-promo p:not(.eyebrow) {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ================= 1. HERO ================= */
+        .hero-section {
+            padding: clamp(32px, 5vw, 64px) 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(28px, 5vw, 64px);
+        }
+
+        .accent-rule {
+            display: block;
+            width: 36px;
+            height: 2px;
+            background-color: var(--gold-accent);
+            margin-bottom: 16px;
+        }
+
+        .hero-lead {
+            margin: 18px 0 28px;
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 460px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-media img {
+            width: 100%;
+            aspect-ratio: 4 / 3.8;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* ================= 2. BANDEAU DE RÉASSURANCE ================= */
+        .reassurance-bar {
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 24px 0;
+        }
+
+        .reassurance-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .reassurance-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .reassurance-icon {
+            flex: 0 0 auto;
+            color: var(--brown-dark);
+            margin-top: 2px;
+        }
+
+        .reassurance-item strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .reassurance-item span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ================= 3. NOS BOUGIES PRÉFÉRÉES ================= */
+        .products-section {
+            padding: clamp(48px, 6vw, 76px) 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card.is-hidden {
+            display: none;
+        }
+
+        .product-img-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--bg-cream-alt);
+            margin-bottom: 12px;
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 250ms ease;
+        }
+
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.03);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
+
+        .badge-dark {
+            background-color: var(--brown-dark);
+        }
+
+        .badge-gold {
+            background-color: var(--gold-accent);
+        }
+
+        .product-cat {
+            margin: 0 0 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+        }
+
+        .product-card h3 {
+            margin: 0 0 4px;
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--brown-dark);
+        }
+
+        .product-desc {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .product-price {
+            margin: auto 0 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .mobile-section-footer {
+            display: none;
+            margin-top: 20px;
+        }
+
+        /* ================= 4. ATELIERS & ENTREPRISES ================= */
+        .workshop-section {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            padding: clamp(48px, 6vw, 76px) 0;
+        }
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: clamp(28px, 5vw, 60px);
+        }
+
+        .workshop-media img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .workshop-content h2 {
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        .workshop-list {
+            margin: 0 0 28px;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .workshop-list li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .workshop-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #DFC08E;
+        }
+
+        /* ================= 5. NOTRE HISTOIRE ================= */
+        .story-section {
+            padding: clamp(52px, 7vw, 84px) 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(28px, 5vw, 64px);
+        }
+
+        .story-text {
+            margin: 16px 0 14px;
+            font-size: 14.5px;
+            color: var(--text-muted);
+            max-width: 460px;
+        }
+
+        .story-signature {
+            margin: 0 0 24px;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--brown-dark);
+        }
+
+        .story-media img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* ================= 6. AVIS CLIENTS ================= */
+        .reviews-section {
+            padding: clamp(44px, 6vw, 72px) 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .reviews-section h2 {
+            margin-bottom: 26px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .review-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stars {
+            color: var(--gold-accent);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .review-quote {
+            margin: 0 0 16px;
+            font-size: 13.5px;
+            color: var(--text-main);
+        }
+
+        .review-author {
+            margin: auto 0 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* ================= 7. FOOTER ================= */
+        .site-footer {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            padding: 48px 0 52px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            width: 145px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-brand p {
+            margin: 0;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 220px;
+        }
+
+        .footer-heading {
+            width: 100%;
+            padding: 0 0 10px;
+            border: 0;
+            background: transparent;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .footer-chevron {
+            display: none;
+        }
+
+        .footer-links {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-links a,
+        .footer-links span {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.78);
+            transition: color 150ms ease;
+        }
+
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+
+        /* ================= TOAST ================= */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1200;
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast[hidden] {
+            display: none;
+        }
+
+        /* ================= RESPONSIVE MOBILE (≤ 860px) ================= */
+        @media (max-width: 860px) {
+            .header-inner {
+                height: 64px;
+            }
+
+            .desktop-nav,
+            .hide-mobile,
+            .desktop-only {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: grid;
+            }
+
+            .logo {
+                width: 130px;
+                height: 40px;
+            }
+
+            .logo img {
+                object-position: center;
+            }
+
+            .hero-section {
+                padding: 20px 0 36px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .hero-media {
+                order: -1;
+            }
+
+            .accent-rule {
+                display: none;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .hero-ctas .btn {
+                width: 100%;
+            }
+
+            .reassurance-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px 14px;
+            }
+
+            .products-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 14px;
+                padding-bottom: 6px;
+                scrollbar-width: none;
+            }
+
+            .products-grid::-webkit-scrollbar {
+                display: none;
+            }
+
+            .product-card {
+                flex: 0 0 74%;
+                scroll-snap-align: start;
+            }
+
+            .mobile-section-footer {
+                display: block;
+            }
+
+            .workshop-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .workshop-content .btn {
+                width: 100%;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .story-media {
+                order: -1;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-brand {
+                padding-bottom: 24px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .footer-col {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .footer-heading {
+                padding: 16px 0;
+                pointer-events: auto;
+                cursor: pointer;
+            }
+
+            .footer-chevron {
+                display: inline-block;
+                font-size: 18px;
+                transition: transform 200ms ease;
+            }
+
+            .footer-col.is-open .footer-chevron {
+                transform: rotate(90deg);
+            }
+
+            .footer-links {
+                display: none;
+                padding-bottom: 16px;
+            }
+
+            .footer-col.is-open .footer-links {
+                display: flex;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div id="header-container">
-        {% include 'header.html' %}
-    </div>
 
-    <div class="mobile-drawer">
-        <div class="container mobile-drawer-content">
-            <a class="wire-box mobile-nav-item" href="#boutique">Boutique</a>
-            <a class="wire-box mobile-nav-item" href="#ateliers">Ateliers &amp; entreprises</a>
-            <a class="wire-box mobile-nav-item" href="#histoire">Notre histoire</a>
-            <a class="wire-box mobile-nav-item" href="#contact">Contact</a>
-            <div class="wire-box mobile-promo">
-                <p>ATELIERS &amp; PRIVATISATION</p>
-                <h2>Un atelier bougie pour votre équipe</h2>
-                <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
-                <a href="#ateliers">Organiser un atelier</a>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="icon-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" hidden>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="/" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="#boutique">Boutique</a></li>
+                    <li><a href="#ateliers">Ateliers &amp; entreprises</a></li>
+                    <li><a href="#histoire">Notre histoire</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-utils">
+                <button type="button" class="icon-btn hide-mobile" id="search-toggle" aria-label="Rechercher" title="Rechercher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <a href="/compte" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <a href="/panier" class="icon-btn cart-btn" aria-label="Panier" title="Panier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-count" hidden>0</span>
+                </a>
             </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+            <div class="container search-bar-inner">
+                <input type="search" id="search-input" placeholder="Rechercher une bougie, un parfum (ex. Monoï, Cocooning)..." aria-label="Rechercher un produit">
+                <button type="button" class="btn btn-primary btn-sm" id="search-submit">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MENU MOBILE PLEIN ÉCRAN ================= -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-body">
+            <nav aria-label="Navigation mobile">
+                <ul class="mobile-nav-list">
+                    <li>
+                        <a href="#boutique" class="mobile-nav-link">
+                            <span>Boutique</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#ateliers" class="mobile-nav-link">
+                            <span>Ateliers &amp; entreprises</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#histoire" class="mobile-nav-link">
+                            <span>Notre histoire</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" class="mobile-nav-link">
+                            <span>Contact</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-drawer-actions">
+                <button type="button" class="mobile-action-item" id="mobile-search-trigger">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Rechercher un produit</span>
+                </button>
+                <a href="/compte" class="mobile-action-item">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mon compte</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="mobile-drawer-promo">
+            <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
+            <h3>Un atelier bougie pour votre équipe</h3>
+            <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+            <a href="#ateliers" class="btn btn-primary btn-full mobile-close-link">Organiser un atelier</a>
         </div>
     </div>
 
     <main>
+        <!-- ================= 1. HERO ================= -->
         <section class="hero-section">
             <div class="container hero-grid">
                 <div class="hero-content">
-                    <div class="wire-box eyebrow-placeholder">BOUGIES ARTISANALES · PRÈS DE LILLE</div>
-                    <div class="wire-box title-placeholder">
-                        <h1>Rallumer les souvenirs de famille.</h1>
-                    </div>
-                    <div class="wire-box text-placeholder">
-                        <p>Des bougies et fondants coulés à la main, en cire 100 % végétale et parfums de Grasse. Un hommage à Victorine et Mélanie, mes deux grands-mères.</p>
-                    </div>
+                    <span class="accent-rule"></span>
+                    <p class="eyebrow">BOUGIES ARTISANALES · PRÈS DE LILLE</p>
+                    <h1>Rallumer les souvenirs de famille.</h1>
+                    <p class="hero-lead">
+                        Des bougies et fondants coulés à la main, en cire 100 % végétale et parfums de Grasse. Un hommage à Victorine et Mélanie, mes deux grands-mères.
+                    </p>
                     <div class="hero-ctas">
-                        <a class="wire-box button-placeholder" href="#boutique">Découvrir la boutique</a>
-                        <a class="wire-box button-placeholder" href="#ateliers">Organiser un atelier</a>
+                        <a href="#boutique" class="btn btn-primary">Découvrir la boutique</a>
+                        <a href="#ateliers" class="btn btn-outline">Organiser un atelier</a>
                     </div>
                 </div>
-                <div class="wire-box hero-media" aria-label="Emplacement de l’image principale"></div>
+
+                <div class="hero-media">
+                    <img src="/static/images/hero-bougie.jpg" alt="Bougie artisanale personnalisée Un Grand Merci">
+                </div>
             </div>
         </section>
 
-        <section class="reassurance-section" aria-label="Nos engagements">
+        <!-- ================= 2. BANDEAU DE RÉASSURANCE ================= -->
+        <section class="reassurance-bar" aria-label="Nos engagements">
             <div class="container reassurance-grid">
-                <div class="wire-box reassurance-item">
-                    <strong>Fait main près de Lille</strong>
-                    <span>Coulé à l’atelier</span>
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Fait main près de Lille</strong>
+                        <span>Coulé à l'atelier</span>
+                    </div>
                 </div>
-                <div class="wire-box reassurance-item">
-                    <strong>Cire 100 % végétale</strong>
-                    <span>Vegan, sans CMR</span>
+
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Cire 100 % végétale</strong>
+                        <span>Vegan, sans CMR</span>
+                    </div>
                 </div>
-                <div class="wire-box reassurance-item">
-                    <strong>Expédition 48 h</strong>
-                    <span>Ou retrait à la boutique de Lambersart</span>
+
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                            <path d="m3.3 7 8.7 5 8.7-5"></path>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Expédition 48 h</strong>
+                        <span>Ou retrait à la boutique de Lambersart</span>
+                    </div>
                 </div>
-                <div class="wire-box reassurance-item">
-                    <strong>Paiement sécurisé</strong>
-                    <span>CB, PayPal</span>
+
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Paiement sécurisé</strong>
+                        <span>CB, PayPal</span>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- ================= 3. NOS BOUGIES PRÉFÉRÉES ================= -->
         <section class="products-section" id="boutique">
             <div class="container">
-                <div class="section-heading">
-                    <div class="wire-box title-placeholder">
-                        <p>LA BOUTIQUE</p>
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">LA BOUTIQUE</p>
                         <h2>Nos bougies préférées</h2>
                     </div>
-                    <a class="wire-box button-placeholder" href="/boutique">Voir toute la boutique →</a>
+                    <a href="/boutique" class="text-link desktop-only">Voir toute la boutique →</a>
                 </div>
-                <div class="products-grid">
-                    <article class="product-card">
-                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
-                        <p class="wire-box product-detail">BOUGIE · 140 G · 40 H</p>
-                        <h3 class="wire-box product-detail">Monoï de Tahiti</h3>
-                        <p class="wire-box product-detail">Tiaré, noix de coco, vanille douce</p>
-                        <p class="wire-box product-detail">24,00 €</p>
-                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
+
+                <div class="products-grid" id="products-grid">
+                    <article class="product-card" data-name="Monoï de Tahiti">
+                        <div class="product-img-wrap">
+                            <span class="badge badge-dark">BEST-SELLER</span>
+                            <img src="/static/images/produit-monoi.jpg" alt="Bougie Monoï de Tahiti">
+                        </div>
+                        <p class="product-cat">BOUGIE · 140 G · 40 H</p>
+                        <h3>Monoï de Tahiti</h3>
+                        <p class="product-desc">Tiaré, noix de coco, vanille douce</p>
+                        <p class="product-price">24,00 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Monoï de Tahiti" data-price="24.00">Ajouter au panier</button>
                     </article>
-                    <article class="product-card">
-                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
-                        <p class="wire-box product-detail">FONDANT · LOT DE 6</p>
-                        <h3 class="wire-box product-detail">Ambiance Cocooning</h3>
-                        <p class="wire-box product-detail">Musc blanc, coton frais</p>
-                        <p class="wire-box product-detail">7,50 €</p>
-                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
+
+                    <article class="product-card" data-name="Ambiance Cocooning">
+                        <div class="product-img-wrap">
+                            <img src="/static/images/produit-cocooning.jpg" alt="Fondant Ambiance Cocooning">
+                        </div>
+                        <p class="product-cat">FONDANT · LOT DE 6</p>
+                        <h3>Ambiance Cocooning</h3>
+                        <p class="product-desc">Musc blanc, coton frais</p>
+                        <p class="product-price">7,50 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Ambiance Cocooning" data-price="7.50">Ajouter au panier</button>
                     </article>
-                    <article class="product-card">
-                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
-                        <p class="wire-box product-detail">SACHET PARFUMÉ · 100 G</p>
-                        <h3 class="wire-box product-detail">Fruits rouges</h3>
-                        <p class="wire-box product-detail">Groseille, framboise, mûre</p>
-                        <p class="wire-box product-detail">4,00 €</p>
-                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
+
+                    <article class="product-card" data-name="Fruits rouges">
+                        <div class="product-img-wrap">
+                            <img src="/static/images/produit-fruits-rouges.jpg" alt="Sachet parfumé Fruits rouges">
+                        </div>
+                        <p class="product-cat">SACHET PARFUMÉ · 100 G</p>
+                        <h3>Fruits rouges</h3>
+                        <p class="product-desc">Groseille, framboise, mûre</p>
+                        <p class="product-price">4,00 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Fruits rouges" data-price="4.00">Ajouter au panier</button>
                     </article>
-                    <article class="product-card">
-                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
-                        <p class="wire-box product-detail">BOUGIE PERSONNALISÉE</p>
-                        <h3 class="wire-box product-detail">Bougie personnalisée</h3>
-                        <p class="wire-box product-detail">Étiquette, parfum, message</p>
-                        <p class="wire-box product-detail">Dès 19,50 €</p>
-                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
+
+                    <article class="product-card" data-name="Bougie personnalisée">
+                        <div class="product-img-wrap">
+                            <span class="badge badge-gold">SUR-MESURE</span>
+                            <img src="/static/images/produit-personnalisee.jpg" alt="Bougie personnalisée">
+                        </div>
+                        <p class="product-cat">BOUGIE PERSONNALISÉE</p>
+                        <h3>Bougie personnalisée</h3>
+                        <p class="product-desc">Étiquette, parfum, message</p>
+                        <p class="product-price">Dès 19,50 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Bougie personnalisée" data-price="19.50">Ajouter au panier</button>
                     </article>
+                </div>
+
+                <div class="mobile-section-footer">
+                    <a href="/boutique" class="text-link">Voir toute la boutique →</a>
                 </div>
             </div>
         </section>
 
+        <!-- ================= 4. ATELIERS & ENTREPRISES ================= -->
         <section class="workshop-section" id="ateliers">
             <div class="container workshop-grid">
-                <div class="wire-box workshop-media" aria-label="Emplacement de l’image de l’atelier"></div>
+                <div class="workshop-media">
+                    <img src="/static/images/atelier-bougie.jpg" alt="Artisan cirier coulant de la cire lors d'un atelier bougie">
+                </div>
+
                 <div class="workshop-content">
-                    <div class="wire-box eyebrow-placeholder">ENTREPRISES &amp; COLLECTIVITÉS</div>
-                    <div class="wire-box title-placeholder">
-                        <h2>Offrez à vos équipes un atelier bougie.</h2>
-                    </div>
-                    <div class="wire-box text-placeholder">
-                        <ul>
-                            <li>De 6 à 30 personnes, dans vos locaux ou à la boutique de Lambersart</li>
-                            <li>Chacun réalise sa bougie : contenant, parfum et étiquette au choix</li>
-                            <li>Bougies personnalisées à votre logo pour vos clients et cadeaux</li>
-                        </ul>
-                    </div>
-                    <a class="wire-box button-placeholder" href="#contact">Demander un devis</a>
+                    <p class="eyebrow eyebrow-light">ENTREPRISES &amp; COLLECTIVITÉS</p>
+                    <h2>Offrez à vos équipes un atelier bougie.</h2>
+                    <ul class="workshop-list">
+                        <li>De 6 à 30 personnes, dans vos locaux ou à la boutique de Lambersart</li>
+                        <li>Chacun réalise sa bougie : contenant, parfum et étiquette au choix</li>
+                        <li>Bougies personnalisées à votre logo pour vos clients et cadeaux</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-light">Demander un devis</a>
                 </div>
             </div>
         </section>
 
+        <!-- ================= 5. NOTRE HISTOIRE ================= -->
         <section class="story-section" id="histoire">
             <div class="container story-grid">
                 <div class="story-content">
-                    <div class="wire-box eyebrow-placeholder">NOTRE HISTOIRE</div>
-                    <div class="wire-box title-placeholder">
-                        <h2>Victorine et Mélanie m’ont appris à cultiver mes sens.</h2>
-                    </div>
-                    <div class="wire-box text-placeholder">
-                        <p>Du jardin de l’une aux fourneaux de l’autre, ce sont elles qui m’ont transmis l’amour des matières et le goût du beau. C’est leur héritage que je fais vivre ici, dans chaque bougie coulée à la main.</p>
-                        <p>— Romain, fondateur</p>
-                    </div>
-                    <a class="wire-box button-placeholder" href="/notre-histoire">Lire notre histoire</a>
+                    <p class="eyebrow">NOTRE HISTOIRE</p>
+                    <h2>Victorine et Mélanie m'ont appris à cultiver mes sens.</h2>
+                    <p class="story-text">
+                        Du jardin de l'une aux fourneaux de l'autre, ce sont elles qui m'ont transmis l'amour des matières et le goût du beau. C'est leur héritage que je fais vivre ici, dans chaque bougie coulée à la main.
+                    </p>
+                    <p class="story-signature">— Romain, fondateur</p>
+                    <a href="/notre-histoire" class="btn btn-outline">Lire notre histoire</a>
                 </div>
-                <div class="wire-box story-media" aria-label="Emplacement de l’image de l’histoire"></div>
+
+                <div class="story-media">
+                    <img src="/static/images/notre-histoire.jpg" alt="Coffret et bougie blanche Vic & Mel">
+                </div>
             </div>
         </section>
 
+        <!-- ================= 6. AVIS CLIENTS ================= -->
         <section class="reviews-section">
             <div class="container">
-                <div class="wire-box title-placeholder">
-                    <p>ILS ONT AIMÉ</p>
-                    <h2>Avis clients</h2>
-                </div>
+                <p class="eyebrow">ILS ONT AIMÉ</p>
+                <h2>Avis clients</h2>
+
                 <div class="reviews-grid">
-                    <article class="wire-box review-card">
-                        <p>« Commandé 15 bougies pour Noël, livraison impeccable et parfum d’une finesse rare ! »</p>
-                        <strong>Camille B. · Google</strong>
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="review-quote">« Commandé 15 bougies pour Noël, livraison impeccable et parfum d'une finesse rare ! »</p>
+                        <p class="review-author">Camille B. · Google</p>
                     </article>
-                    <article class="wire-box review-card">
-                        <p>« L’atelier team-building de l’année pour notre équipe. Ambiance chaleureuse et repartis chacun avec sa création. »</p>
-                        <strong>Thomas M. · Google</strong>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="review-quote">« L'atelier team-building de l'année pour notre équipe. Ambiance chaleureuse et repartis chacun avec sa création. »</p>
+                        <p class="review-author">Thomas M. · Google</p>
                     </article>
-                    <article class="wire-box review-card">
-                        <p>« Les fondants Monoï et Fleur d’Oranger embaument toute la maison sans jamais être entêtants. »</p>
-                        <strong>Sophie L. · Google</strong>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="review-quote">« Les fondants Monoï et Fleur d'Oranger embaument toute la maison sans jamais être entêtants. »</p>
+                        <p class="review-author">Sophie L. · Google</p>
                     </article>
                 </div>
             </div>
         </section>
     </main>
 
-    <div id="footer-container">
-        {% include 'footer.html' %}
-    </div>
-    <script>
-        if (!document.querySelector("#header-container > header")) {
-            fetch("/templates/header.html")
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error("Impossible de charger le header");
-                    }
-                    return response.text();
-                })
-                .then((html) => {
-                    document.querySelector("#header-container").innerHTML = html;
-                })
-                .catch((error) => console.error(error));
-        }
+    <!-- ================= 7. FOOTER ================= -->
+    <footer class="site-footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/static/logo.png" alt="Vic &amp; Mel">
+                </a>
+                <p>Bougies &amp; fondants parfumés coulés à la main près de Lille.</p>
+            </div>
 
-        if (!document.querySelector("#footer-container > footer")) {
-            fetch("/templates/footer.html")
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error("Impossible de charger le footer");
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Boutique</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/boutique/bougies">Bougies</a></li>
+                    <li><a href="/boutique/fondants">Fondants</a></li>
+                    <li><a href="/boutique/sachets">Sachets parfumés</a></li>
+                    <li><a href="/boutique/personnalisees">Bougies personnalisées</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Ateliers &amp; entreprises</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="#ateliers">Ateliers entreprises</a></li>
+                    <li><a href="#ateliers">Cadeaux d'affaires</a></li>
+                    <li><a href="#contact">Demander un devis</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>L'atelier-boutique · Lambersart</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><span>Lambersart (près de Lille)</span></li>
+                    <li><span>Mer–Sam, 10 h – 18 h</span></li>
+                    <li><a href="mailto:bonjour@vicetmel.fr">bonjour@vicetmel.fr</a></li>
+                    <li><a href="tel:+33320000000">03 20 00 00 00</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Aide &amp; mentions légales</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/livraison">Livraison &amp; retours</a></li>
+                    <li><a href="/cgv">CGV</a></li>
+                    <li><a href="/mentions-legales">Mentions légales</a></li>
+                    <li><a href="/confidentialite">Confidentialité &amp; cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Menu mobile plein écran
+            const menuToggle = document.getElementById("menu-toggle");
+            const mobileDrawer = document.getElementById("mobile-drawer");
+            const iconBurger = menuToggle?.querySelector(".icon-burger");
+            const iconClose = menuToggle?.querySelector(".icon-close");
+
+            function setDrawerState(open) {
+                if (!menuToggle || !mobileDrawer) return;
+                menuToggle.setAttribute("aria-expanded", String(open));
+                menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+                mobileDrawer.hidden = !open;
+                if (iconBurger && iconClose) {
+                    iconBurger.hidden = open;
+                    iconClose.hidden = !open;
+                }
+                document.body.style.overflow = open ? "hidden" : "";
+            }
+
+            menuToggle?.addEventListener("click", () => {
+                const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+                setDrawerState(!isOpen);
+            });
+
+            mobileDrawer?.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => setDrawerState(false));
+            });
+
+            // 2. Barre de recherche & filtrage des produits
+            const searchToggle = document.getElementById("search-toggle");
+            const mobileSearchTrigger = document.getElementById("mobile-search-trigger");
+            const searchBar = document.getElementById("search-bar");
+            const searchInput = document.getElementById("search-input");
+            const searchSubmit = document.getElementById("search-submit");
+            const productCards = document.querySelectorAll(".product-card");
+
+            function openSearch() {
+                setDrawerState(false);
+                if (!searchBar) return;
+                searchBar.hidden = false;
+                searchInput?.focus();
+            }
+
+            searchToggle?.addEventListener("click", () => {
+                if (!searchBar) return;
+                searchBar.hidden = !searchBar.hidden;
+                if (!searchBar.hidden) searchInput?.focus();
+            });
+
+            mobileSearchTrigger?.addEventListener("click", openSearch);
+
+            function filterProducts() {
+                const query = (searchInput?.value || "").trim().toLowerCase();
+                productCards.forEach((card) => {
+                    const text = card.textContent.toLowerCase();
+                    card.classList.toggle("is-hidden", query.length > 0 && !text.includes(query));
+                });
+                document.getElementById("boutique")?.scrollIntoView({ behavior: "smooth" });
+            }
+
+            searchInput?.addEventListener("input", filterProducts);
+            searchSubmit?.addEventListener("click", filterProducts);
+
+            // 3. Ajout au panier + badge + notification
+            let cartCount = 0;
+            const cartBadge = document.getElementById("cart-count");
+            const toast = document.getElementById("cart-toast");
+            let toastTimer;
+
+            function showToast(message) {
+                if (!toast) return;
+                toast.textContent = message;
+                toast.hidden = false;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.hidden = true;
+                }, 2600);
+            }
+
+            document.querySelectorAll(".add-to-cart").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    cartCount += 1;
+                    if (cartBadge) {
+                        cartBadge.textContent = String(cartCount);
+                        cartBadge.hidden = false;
                     }
-                    return response.text();
-                })
-                .then((html) => {
-                    document.querySelector("#footer-container").innerHTML = html;
-                })
-                .catch((error) => console.error(error));
-        }
+                    const name = btn.dataset.product || "Produit";
+                    showToast(`« ${name} » a été ajouté à votre panier.`);
+                });
+            });
+
+            // 4. Accordéons du footer sur mobile
+            document.querySelectorAll(".footer-heading").forEach((heading) => {
+                heading.addEventListener("click", () => {
+                    if (window.innerWidth > 860) return;
+                    const col = heading.closest(".footer-col");
+                    const isOpen = col.classList.toggle("is-open");
+                    heading.setAttribute("aria-expanded", String(isOpen));
+                });
+            });
+        });
     </script>
 </body>
 </html>
