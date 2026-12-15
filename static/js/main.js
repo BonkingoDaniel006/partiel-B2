@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Menu mobile plein écran
     const menuToggle = document.getElementById("menu-toggle");
     const mobileDrawer = document.getElementById("mobile-drawer");
     const iconBurger = menuToggle?.querySelector(".icon-burger");
@@ -26,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
         link.addEventListener("click", () => setDrawerState(false));
     });
 
-    // 2. Barre de recherche & filtrage des produits
     const searchToggle = document.getElementById("search-toggle");
     const mobileSearchTrigger = document.getElementById("mobile-search-trigger");
     const searchBar = document.getElementById("search-bar");
@@ -61,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput?.addEventListener("input", filterProducts);
     searchSubmit?.addEventListener("click", filterProducts);
 
-    // 3. Ajout au panier + badge + notification
     let cartCount = 0;
     const cartBadge = document.getElementById("cart-count");
     const toast = document.getElementById("cart-toast");
@@ -89,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 4. Accordéons du footer sur mobile
     document.querySelectorAll(".footer-heading").forEach((heading) => {
         heading.addEventListener("click", () => {
             if (window.innerWidth > 860) return;
