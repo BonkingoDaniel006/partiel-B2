@@ -54,11 +54,12 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: clamp(8px, 1.5vw, 16px);
+    padding-inline: clamp(12px, 2vw, 24px);
 }
 
 .logo-box {
-    flex: 0 0 155px;
+    flex: 0 0 140px;
     height: 48px;
     display: flex;
     align-items: center;
@@ -72,14 +73,15 @@ a {
 }
 
 .desktop-nav {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .desktop-nav ul {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(12px, 2vw, 28px);
+    gap: clamp(6px, 1vw, 16px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -87,26 +89,37 @@ a {
 
 .nav-item {
     min-height: 34px;
-    padding: 6px 10px;
+    padding: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
     white-space: nowrap;
+    font-size: 0.875rem;
 }
 
 .header-utils {
     display: flex;
     align-items: center;
-    gap: 10px;
+    flex: 0 0 auto;
+    gap: 6px;
 }
 
 .utility-item,
 .menu-toggle {
     width: 36px;
     height: 36px;
+    min-width: 36px;
+    flex: 0 0 36px;
     padding: 0;
     display: grid;
     place-items: center;
+    overflow: visible;
+}
+
+.utility-item svg {
+    display: block;
+    width: 20px;
+    height: 20px;
 }
 
 .menu-toggle {
@@ -379,10 +392,12 @@ a {
 @media (max-width: 860px) {
     .header-inner {
         min-height: 64px;
+        gap: 8px;
+        padding-inline: 12px;
     }
 
     .logo-box {
-        flex-basis: 130px;
+        flex-basis: 120px;
         height: 40px;
     }
 
