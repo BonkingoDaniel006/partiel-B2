@@ -41,6 +41,24 @@ a {
     border: 2px solid red;
 }
 
+.logo-box,
+.nav-item,
+.utility-item,
+.menu-toggle,
+.search-placeholder,
+.eyebrow-placeholder,
+.title-placeholder,
+.text-placeholder,
+.button-placeholder,
+.reassurance-item,
+.product-detail,
+.product-button,
+.mobile-nav-item,
+.footer-brand,
+.footer-column {
+    border: 0;
+}
+
 .site-header {
     background-color: var(--page-background);
     position: sticky;
