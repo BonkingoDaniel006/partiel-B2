@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wireframe — Vic &amp; Mel</title>
+    <title>Accueil — Vic &amp; Mel</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
@@ -13,11 +13,16 @@
 
     <div class="mobile-drawer">
         <div class="container mobile-drawer-content">
-            <div class="wire-box mobile-nav-item"></div>
-            <div class="wire-box mobile-nav-item"></div>
-            <div class="wire-box mobile-nav-item"></div>
-            <div class="wire-box mobile-nav-item"></div>
-            <div class="wire-box mobile-promo"></div>
+            <a class="wire-box mobile-nav-item" href="#boutique">Boutique</a>
+            <a class="wire-box mobile-nav-item" href="#ateliers">Ateliers &amp; entreprises</a>
+            <a class="wire-box mobile-nav-item" href="#histoire">Notre histoire</a>
+            <a class="wire-box mobile-nav-item" href="#contact">Contact</a>
+            <div class="wire-box mobile-promo">
+                <p>ATELIERS &amp; PRIVATISATION</p>
+                <h2>Un atelier bougie pour votre équipe</h2>
+                <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+                <a href="#ateliers">Organiser un atelier</a>
+            </div>
         </div>
     </div>
 
@@ -25,93 +30,145 @@
         <section class="hero-section">
             <div class="container hero-grid">
                 <div class="hero-content">
-                    <div class="wire-box eyebrow-placeholder"></div>
-                    <div class="wire-box title-placeholder"></div>
-                    <div class="wire-box text-placeholder"></div>
+                    <div class="wire-box eyebrow-placeholder">BOUGIES ARTISANALES · PRÈS DE LILLE</div>
+                    <div class="wire-box title-placeholder">
+                        <h1>Rallumer les souvenirs de famille.</h1>
+                    </div>
+                    <div class="wire-box text-placeholder">
+                        <p>Des bougies et fondants coulés à la main, en cire 100 % végétale et parfums de Grasse. Un hommage à Victorine et Mélanie, mes deux grands-mères.</p>
+                    </div>
                     <div class="hero-ctas">
-                        <div class="wire-box button-placeholder"></div>
-                        <div class="wire-box button-placeholder"></div>
+                        <a class="wire-box button-placeholder" href="#boutique">Découvrir la boutique</a>
+                        <a class="wire-box button-placeholder" href="#ateliers">Organiser un atelier</a>
                     </div>
                 </div>
-                <div class="wire-box hero-media"></div>
+                <div class="wire-box hero-media" aria-label="Emplacement de l’image principale"></div>
             </div>
         </section>
 
-        <section class="reassurance-section">
+        <section class="reassurance-section" aria-label="Nos engagements">
             <div class="container reassurance-grid">
-                <div class="wire-box reassurance-item"></div>
-                <div class="wire-box reassurance-item"></div>
-                <div class="wire-box reassurance-item"></div>
-                <div class="wire-box reassurance-item"></div>
+                <div class="wire-box reassurance-item">
+                    <strong>Fait main près de Lille</strong>
+                    <span>Coulé à l’atelier</span>
+                </div>
+                <div class="wire-box reassurance-item">
+                    <strong>Cire 100 % végétale</strong>
+                    <span>Vegan, sans CMR</span>
+                </div>
+                <div class="wire-box reassurance-item">
+                    <strong>Expédition 48 h</strong>
+                    <span>Ou retrait à la boutique de Lambersart</span>
+                </div>
+                <div class="wire-box reassurance-item">
+                    <strong>Paiement sécurisé</strong>
+                    <span>CB, PayPal</span>
+                </div>
             </div>
         </section>
 
-        <section class="products-section">
+        <section class="products-section" id="boutique">
             <div class="container">
                 <div class="section-heading">
-                    <div class="wire-box title-placeholder"></div>
-                    <div class="wire-box button-placeholder"></div>
+                    <div class="wire-box title-placeholder">
+                        <p>LA BOUTIQUE</p>
+                        <h2>Nos bougies préférées</h2>
+                    </div>
+                    <a class="wire-box button-placeholder" href="/boutique">Voir toute la boutique →</a>
                 </div>
                 <div class="products-grid">
                     <article class="product-card">
-                        <div class="wire-box product-image"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-button"></div>
+                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
+                        <p class="wire-box product-detail">BOUGIE · 140 G · 40 H</p>
+                        <h3 class="wire-box product-detail">Monoï de Tahiti</h3>
+                        <p class="wire-box product-detail">Tiaré, noix de coco, vanille douce</p>
+                        <p class="wire-box product-detail">24,00 €</p>
+                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
                     </article>
                     <article class="product-card">
-                        <div class="wire-box product-image"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-button"></div>
+                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
+                        <p class="wire-box product-detail">FONDANT · LOT DE 6</p>
+                        <h3 class="wire-box product-detail">Ambiance Cocooning</h3>
+                        <p class="wire-box product-detail">Musc blanc, coton frais</p>
+                        <p class="wire-box product-detail">7,50 €</p>
+                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
                     </article>
                     <article class="product-card">
-                        <div class="wire-box product-image"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-button"></div>
+                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
+                        <p class="wire-box product-detail">SACHET PARFUMÉ · 100 G</p>
+                        <h3 class="wire-box product-detail">Fruits rouges</h3>
+                        <p class="wire-box product-detail">Groseille, framboise, mûre</p>
+                        <p class="wire-box product-detail">4,00 €</p>
+                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
                     </article>
                     <article class="product-card">
-                        <div class="wire-box product-image"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-detail"></div>
-                        <div class="wire-box product-button"></div>
+                        <div class="wire-box product-image" aria-label="Emplacement de l’image du produit"></div>
+                        <p class="wire-box product-detail">BOUGIE PERSONNALISÉE</p>
+                        <h3 class="wire-box product-detail">Bougie personnalisée</h3>
+                        <p class="wire-box product-detail">Étiquette, parfum, message</p>
+                        <p class="wire-box product-detail">Dès 19,50 €</p>
+                        <button class="wire-box product-button" type="button">Ajouter au panier</button>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section class="workshop-section">
+        <section class="workshop-section" id="ateliers">
             <div class="container workshop-grid">
-                <div class="wire-box workshop-media"></div>
+                <div class="wire-box workshop-media" aria-label="Emplacement de l’image de l’atelier"></div>
                 <div class="workshop-content">
-                    <div class="wire-box eyebrow-placeholder"></div>
-                    <div class="wire-box title-placeholder"></div>
-                    <div class="wire-box text-placeholder"></div>
-                    <div class="wire-box button-placeholder"></div>
+                    <div class="wire-box eyebrow-placeholder">ENTREPRISES &amp; COLLECTIVITÉS</div>
+                    <div class="wire-box title-placeholder">
+                        <h2>Offrez à vos équipes un atelier bougie.</h2>
+                    </div>
+                    <div class="wire-box text-placeholder">
+                        <ul>
+                            <li>De 6 à 30 personnes, dans vos locaux ou à la boutique de Lambersart</li>
+                            <li>Chacun réalise sa bougie : contenant, parfum et étiquette au choix</li>
+                            <li>Bougies personnalisées à votre logo pour vos clients et cadeaux</li>
+                        </ul>
+                    </div>
+                    <a class="wire-box button-placeholder" href="#contact">Demander un devis</a>
                 </div>
             </div>
         </section>
 
-        <section class="story-section">
+        <section class="story-section" id="histoire">
             <div class="container story-grid">
                 <div class="story-content">
-                    <div class="wire-box eyebrow-placeholder"></div>
-                    <div class="wire-box title-placeholder"></div>
-                    <div class="wire-box text-placeholder"></div>
-                    <div class="wire-box button-placeholder"></div>
+                    <div class="wire-box eyebrow-placeholder">NOTRE HISTOIRE</div>
+                    <div class="wire-box title-placeholder">
+                        <h2>Victorine et Mélanie m’ont appris à cultiver mes sens.</h2>
+                    </div>
+                    <div class="wire-box text-placeholder">
+                        <p>Du jardin de l’une aux fourneaux de l’autre, ce sont elles qui m’ont transmis l’amour des matières et le goût du beau. C’est leur héritage que je fais vivre ici, dans chaque bougie coulée à la main.</p>
+                        <p>— Romain, fondateur</p>
+                    </div>
+                    <a class="wire-box button-placeholder" href="/notre-histoire">Lire notre histoire</a>
                 </div>
-                <div class="wire-box story-media"></div>
+                <div class="wire-box story-media" aria-label="Emplacement de l’image de l’histoire"></div>
             </div>
         </section>
 
         <section class="reviews-section">
             <div class="container">
-                <div class="wire-box title-placeholder"></div>
+                <div class="wire-box title-placeholder">
+                    <p>ILS ONT AIMÉ</p>
+                    <h2>Avis clients</h2>
+                </div>
                 <div class="reviews-grid">
-                    <article class="wire-box review-card"></article>
-                    <article class="wire-box review-card"></article>
-                    <article class="wire-box review-card"></article>
+                    <article class="wire-box review-card">
+                        <p>« Commandé 15 bougies pour Noël, livraison impeccable et parfum d’une finesse rare ! »</p>
+                        <strong>Camille B. · Google</strong>
+                    </article>
+                    <article class="wire-box review-card">
+                        <p>« L’atelier team-building de l’année pour notre équipe. Ambiance chaleureuse et repartis chacun avec sa création. »</p>
+                        <strong>Thomas M. · Google</strong>
+                    </article>
+                    <article class="wire-box review-card">
+                        <p>« Les fondants Monoï et Fleur d’Oranger embaument toute la maison sans jamais être entêtants. »</p>
+                        <strong>Sophie L. · Google</strong>
+                    </article>
                 </div>
             </div>
         </section>
