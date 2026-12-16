@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre histoire — Vic &amp; Mel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/histoire.css">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="icon-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" hidden>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="/templates/index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="/templates/boutique.html">Boutique</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Ateliers &amp; entreprises</a></li>
+                    <li><a href="/templates/histoire.html" class="is-active" aria-current="page">Notre histoire</a></li>
+                    <li><a href="/templates/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-utils">
+                <button type="button" class="icon-btn hide-mobile" id="search-toggle" aria-label="Rechercher" title="Rechercher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <a href="/compte" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <a href="/panier" class="icon-btn" aria-label="Panier" title="Panier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+            <div class="container search-bar-inner">
+                <input type="search" id="search-input" placeholder="Rechercher une bougie, un parfum, un atelier..." aria-label="Rechercher">
+                <button type="button" class="btn btn-primary btn-sm" id="search-submit">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MENU MOBILE PLEIN ÉCRAN ================= -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-body">
+            <nav aria-label="Navigation mobile">
+                <ul class="mobile-nav-list">
+                    <li>
+                        <a href="/templates/boutique.html" class="mobile-nav-link">
+                            <span>Boutique</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/atelier&amp;entreprise.html" class="mobile-nav-link">
+                            <span>Ateliers &amp; entreprises</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/histoire.html" class="mobile-nav-link">
+                            <span>Notre histoire</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/contact.html" class="mobile-nav-link">
+                            <span>Contact</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-drawer-actions">
+                <button type="button" class="mobile-action-item" id="mobile-search-trigger">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Rechercher un produit</span>
+                </button>
+                <a href="/compte" class="mobile-action-item">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mon compte</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="mobile-drawer-promo">
+            <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
+            <h3>Un atelier bougie pour votre équipe</h3>
+            <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+            <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-primary">Organiser un atelier</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= FIL D'ARIANE ================= -->
+        <div class="breadcrumb-bar">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="/templates/index.html">Accueil</a>
+                    <span aria-hidden="true">›</span>
+                    <span>Notre histoire</span>
+                </nav>
+            </div>
+        </div>
+
+        <!-- ================= 1. HERO HISTOIRE ================= -->
+        <section class="story-hero">
+            <div class="container story-hero-grid">
+                <div class="story-hero-copy">
+                    <p class="eyebrow">NOTRE HISTOIRE</p>
+                    <h1>Victorine et Mélanie, deux grands-mères à l'origine de tout.</h1>
+                    <p class="story-lead">
+                        Derrière Vic &amp; Mel se cache un homme passionné par les senteurs, qui passe son temps à reconnaître les parfums et à imaginer des ambiances olfactives. Ces souvenirs sont liés à ses deux grands-mères : ce sont elles qui lui ont appris à cultiver ses sens.
+                    </p>
+                    <p class="story-quote-author">— Romain, fondateur</p>
+                </div>
+
+                <div class="story-hero-media">
+                    <img src="/static/img/histoire.jpg" alt="Bougies artisanales alignées dans l'atelier Vic & Mel">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. SAVOIR-FAIRE & ENGAGEMENTS ================= -->
+        <section class="craft-section">
+            <div class="container">
+                <p class="eyebrow eyebrow-light">SAVOIR-FAIRE &amp; ENGAGEMENTS</p>
+                <h2>Ce que l'on met dans chaque bougie</h2>
+
+                <div class="craft-grid">
+                    <article class="craft-item">
+                        <div class="craft-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                        </div>
+                        <h3>Fait main</h3>
+                        <p>Chaque bougie et chaque fondant est coulé à la main, à l'atelier.</p>
+                    </article>
+
+                    <article class="craft-item">
+                        <div class="craft-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                        </div>
+                        <h3>Cire 100 % végétale</h3>
+                        <p>Biodégradable, vegan et « cruelty free ».</p>
+                    </article>
+
+                    <article class="craft-item">
+                        <div class="craft-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Parfums de Grasse</h3>
+                        <p>Des parfums sélectionnés auprès d'une fabrique de Grasse.</p>
+                    </article>
+
+                    <article class="craft-item">
+                        <div class="craft-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                                <path d="M12 8v13"></path>
+                                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                            </svg>
+                        </div>
+                        <h3>Personnalisable</h3>
+                        <p>Prénom, message ou logo : on adapte l'étiquette.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. L'ATELIER BOUTIQUE DE LAMBERSART ================= -->
+        <section class="atelier-visit-section" id="atelier">
+            <div class="container atelier-visit-grid">
+                <div id="map-container">
+                    <div class="map-placeholder" id="map-placeholder">
+                        <p>
+                            Carte Google Maps<br>
+                            (chargée seulement après accord cookies)
+                        </p>
+                        <button type="button" class="btn btn-outline btn-sm" id="load-map-btn">Charger la carte</button>
+                    </div>
+                </div>
+
+                <div class="atelier-info">
+                    <p class="eyebrow">VENIR NOUS VOIR</p>
+                    <h2>L'atelier boutique de Lambersart</h2>
+                    <p class="atelier-address">Lambersart (59130) — adresse exacte à reprendre de la fiche Google.</p>
+                    <p class="atelier-hours">
+                        <strong>Mardi au vendredi :</strong> 14h30 – 19h<br>
+                        <strong>Samedi :</strong> 10h – 19h
+                    </p>
+                    <div class="atelier-actions">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Lambersart+59130" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Itinéraire</a>
+                        <a href="/templates/contact.html" class="btn btn-outline">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 4. FOOTER ================= -->
+    <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+        <div class="wire-box footer-brand">
+            <a class="footer-logo" href="/templates/index.html" aria-label="Vic &amp; Mel">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel">
+            </a>
+            <p>Bougies &amp; fondants parfumés coulés à la main près de Lille.</p>
+        </div>
+        <div class="wire-box footer-column">
+            <h2 class="footer-heading">Boutique</h2>
+            <ul class="footer-links">
+                <li><a href="/templates/boutique.html?category=bougies#catalogue">Bougies</a></li>
+                <li><a href="/templates/boutique.html?category=fondants#catalogue">Fondants</a></li>
+                <li><a href="/templates/boutique.html?category=sachets#catalogue">Sachets parfumés</a></li>
+                <li><a href="/templates/boutique.html?category=personnalisees#catalogue">Bougies personnalisées</a></li>
+            </ul>
+        </div>
+        <div class="wire-box footer-column">
+            <h2 class="footer-heading">Ateliers &amp; entreprises</h2>
+            <ul class="footer-links">
+                <li><a href="/templates/atelier&amp;entreprise.html">Ateliers entreprises</a></li>
+                <li><a href="/templates/atelier&amp;entreprise.html">Cadeaux d’affaires</a></li>
+                <li><a href="/templates/atelier&amp;entreprise.html#devis">Demander un devis</a></li>
+            </ul>
+        </div>
+        <div class="wire-box footer-column">
+            <h2 class="footer-heading">L’atelier-boutique · Lambersart</h2>
+            <ul class="footer-links">
+                <li>Lambersart (près de Lille)</li>
+                <li>Mer–Sam, 10 h – 18 h</li>
+                <li><a href="mailto:bonjour@vicetmel.fr">bonjour@vicetmel.fr</a></li>
+                <li><a href="tel:+33320000000">03 20 00 00 00</a></li>
+            </ul>
+        </div>
+        <div class="wire-box footer-column">
+            <h2 class="footer-heading">Aide &amp; mentions légales</h2>
+            <ul class="footer-links">
+                <li><a href="/livraison">Livraison &amp; retours</a></li>
+                <li><a href="/cgv">CGV</a></li>
+                <li><a href="/mentions-legales">Mentions légales</a></li>
+                <li><a href="/confidentialite">Confidentialité &amp; cookies</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+    <script src="/static/js/histoire.js"></script>
+</body>
+</html>

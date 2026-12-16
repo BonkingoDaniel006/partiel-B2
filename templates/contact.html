@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Vic &amp; Mel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/contact.css">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="icon-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" hidden>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="/templates/index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="/templates/boutique.html">Boutique</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Ateliers &amp; entreprises</a></li>
+                    <li><a href="/templates/histoire.html">Notre histoire</a></li>
+                    <li><a href="/templates/contact.html" class="is-active" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-utils">
+                <button type="button" class="icon-btn hide-mobile" id="search-toggle" aria-label="Rechercher" title="Rechercher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <a href="/compte" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <a href="/panier" class="icon-btn" aria-label="Panier" title="Panier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+            <div class="container search-bar-inner">
+                <input type="search" id="search-input" placeholder="Rechercher une bougie, un parfum, un atelier..." aria-label="Rechercher">
+                <button type="button" class="btn btn-primary btn-sm" id="search-submit">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MENU MOBILE PLEIN ÉCRAN ================= -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-body">
+            <nav aria-label="Navigation mobile">
+                <ul class="mobile-nav-list">
+                    <li>
+                        <a href="/templates/boutique.html" class="mobile-nav-link">
+                            <span>Boutique</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/atelier&amp;entreprise.html" class="mobile-nav-link">
+                            <span>Ateliers &amp; entreprises</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/histoire.html" class="mobile-nav-link">
+                            <span>Notre histoire</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/contact.html" class="mobile-nav-link">
+                            <span>Contact</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-drawer-actions">
+                <button type="button" class="mobile-action-item" id="mobile-search-trigger">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Rechercher un produit</span>
+                </button>
+                <a href="/compte" class="mobile-action-item">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mon compte</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="mobile-drawer-promo">
+            <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
+            <h3>Un atelier bougie pour votre équipe</h3>
+            <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+            <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-primary btn-full">Organiser un atelier</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= FIL D'ARIANE & TITRE ================= -->
+        <div class="breadcrumb-bar">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="/templates/index.html">Accueil</a>
+                    <span aria-hidden="true">›</span>
+                    <span>Contact</span>
+                </nav>
+            </div>
+        </div>
+
+        <section class="page-intro">
+            <div class="container">
+                <h1>Contact</h1>
+                <p>Une question sur une commande, un parfum ou une bougie personnalisée ? Réponse sous 48 h. Pour un atelier en entreprise, utilisez plutôt la demande de devis.</p>
+            </div>
+        </section>
+
+        <!-- ================= FORMULAIRE + COLONNE ATELIER ================= -->
+        <section class="contact-section">
+            <div class="container contact-layout">
+                <!-- Colonne gauche : Formulaire -->
+                <div class="form-card">
+                    <p class="form-note">Les champs marqués d'un * sont obligatoires.</p>
+
+                    <form id="contact-form" class="form-grid" novalidate>
+                        <div class="form-field">
+                            <label for="full-name">Nom et prénom *</label>
+                            <input type="text" id="full-name" name="fullName" placeholder="Camille Martin" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Adresse e-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="prenom@exemple.fr" required>
+                        </div>
+
+                        <div class="form-field form-field-full">
+                            <label for="subject">Objet *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="commande">Question sur une commande</option>
+                                <option value="personnalisation">Bougie personnalisée / Sur-mesure</option>
+                                <option value="parfums">Conseil parfum &amp; produits</option>
+                                <option value="devis-atelier">Demande de devis atelier / entreprise</option>
+                                <option value="autre">Autre demande</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field form-field-full" id="order-number-group">
+                            <label for="order-number">Numéro de commande</label>
+                            <input type="text" id="order-number" name="orderNumber" placeholder="Si votre question concerne une commande">
+                        </div>
+
+                        <div class="form-field form-field-full">
+                            <label for="message">Votre message *</label>
+                            <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+                        </div>
+
+                        <div class="checkbox-field">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">J'accepte que mes données soient utilisées pour répondre à ma demande.</label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Colonne droite : L'atelier boutique + Liens rapides -->
+                <aside class="contact-sidebar">
+                    <div class="atelier-card">
+                        <h2>L'atelier boutique</h2>
+                        <p>Lambersart (59130)</p>
+                        <p>Mardi au vendredi : 14h30 – 19h</p>
+                        <p>Samedi : 10h – 19h</p>
+                        <a href="mailto:contact@vicetmel.fr" class="atelier-email">contact@vicetmel.fr</a>
+                        <div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Lambersart+59130" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">Itinéraire</a>
+                        </div>
+                    </div>
+
+                    <div class="before-writing">
+                        <p class="eyebrow">AVANT D'ÉCRIRE</p>
+                        <ul class="helper-links">
+                            <li><a href="/livraison">Livraison &amp; retours →</a></li>
+                            <li><a href="/faq">FAQ : entretien et sécurité →</a></li>
+                            <li><a href="/templates/atelier&amp;entreprise.html#devis">Demande de devis atelier →</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/templates/index.html" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/static/img/logo.png" alt="Vic &amp; Mel">
+                </a>
+                <p>Bougies artisanales coulées à la main près de Lille.</p>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Boutique</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/templates/boutique.html?category=bougies#catalogue">Bougies</a></li>
+                    <li><a href="/templates/boutique.html?category=fondants#catalogue">Fondants</a></li>
+                    <li><a href="/templates/boutique.html?category=diffuseurs#catalogue">Diffuseurs</a></li>
+                    <li><a href="/templates/boutique.html?category=accessoires#catalogue">Accessoires</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Ateliers &amp; entreprises</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/templates/atelier&amp;entreprise.html">Atelier en équipe</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#offres">Bougies personnalisées</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#realisations">Nos réalisations</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#devis">Demander un devis</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>L'atelier-boutique · Lambersart</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><span>Lambersart (59130)</span></li>
+                    <li><span>Mar–ven 14h30–19h · sam 10h–19h</span></li>
+                    <li><a href="mailto:contact@vicetmel.fr">contact@vicetmel.fr</a></li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram · Facebook</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Infos &amp; mentions légales</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/livraison">Livraison &amp; retours</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/mentions-legales">Mentions légales · CGV</a></li>
+                    <li><a href="/confidentialite">Confidentialité &amp; cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= OVERLAY CONFIRMATION (Maquette droite) ================= -->
+    <div class="modal-backdrop" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-check" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2 id="modal-title">Votre message est envoyé</h2>
+            <p id="modal-text">Merci ! Nous vous répondrons sous 48 h à l'adresse indiquée.</p>
+            <button type="button" class="btn btn-primary btn-full" id="modal-close-btn">Fermer</button>
+        </div>
+    </div>
+
+    <script src="/static/js/contact.js"></script>
+</body>
+</html>

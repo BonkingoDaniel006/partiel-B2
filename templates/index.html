@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil — Vic &amp; Mel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="icon-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" hidden>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="/templates/index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="/templates/boutique.html">Boutique</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Ateliers &amp; entreprises</a></li>
+                    <li><a href="/templates/histoire.html">Notre histoire</a></li>
+                    <li><a href="/templates/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-utils">
+                <button type="button" class="icon-btn hide-mobile" id="search-toggle" aria-label="Rechercher" title="Rechercher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <a href="/compte" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <a href="/panier" class="icon-btn cart-btn" aria-label="Panier" title="Panier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-count" hidden>0</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+            <div class="container search-bar-inner">
+                <input type="search" id="search-input" placeholder="Rechercher une bougie, un parfum (ex. Monoï, Cocooning)..." aria-label="Rechercher un produit">
+                <button type="button" class="btn btn-primary btn-sm" id="search-submit">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-body">
+            <nav aria-label="Navigation mobile">
+                <ul class="mobile-nav-list">
+                    <li>
+                        <a href="/templates/boutique.html" class="mobile-nav-link">
+                            <span>Boutique</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/atelier&amp;entreprise.html" class="mobile-nav-link">
+                            <span>Ateliers &amp; entreprises</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/histoire.html" class="mobile-nav-link">
+                            <span>Notre histoire</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/templates/contact.html" class="mobile-nav-link">
+                            <span>Contact</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-drawer-actions">
+                <button type="button" class="mobile-action-item" id="mobile-search-trigger">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Rechercher un produit</span>
+                </button>
+                <a href="/compte" class="mobile-action-item">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mon compte</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="mobile-drawer-promo">
+            <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
+            <h3>Un atelier bougie pour votre équipe</h3>
+            <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+            <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-primary btn-full mobile-close-link">Organiser un atelier</a>
+        </div>
+    </div>
+
+    <main>
+
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="accent-rule"></span>
+                    <p class="eyebrow">BOUGIES ARTISANALES · PRÈS DE LILLE</p>
+                    <h1>Rallumer les souvenirs de famille.</h1>
+                    <p class="hero-lead">
+                        Des bougies et fondants coulés à la main, en cire 100 % végétale et parfums de Grasse. Un hommage à Victorine et Mélanie, mes deux grands-mères.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="/templates/boutique.html" class="btn btn-primary">Découvrir la boutique</a>
+                        <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-outline">Organiser un atelier</a>
+                    </div>
+                </div>
+
+                <div class="hero-media">
+                    <img src="/static/img/hero-bougie.jpg" alt="Bougie artisanale personnalisée Un Grand Merci">
+                </div>
+            </div>
+        </section>
+
+        <section class="reassurance-bar" aria-label="Nos engagements">
+            <div class="container reassurance-grid">
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Fait main près de Lille</strong>
+                        <span>Coulé à l'atelier</span>
+                    </div>
+                </div>
+
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Cire 100 % végétale</strong>
+                        <span>Vegan, sans CMR</span>
+                    </div>
+                </div>
+
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                            <path d="m3.3 7 8.7 5 8.7-5"></path>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Expédition 48 h</strong>
+                        <span>Ou retrait à la boutique de Lambersart</span>
+                    </div>
+                </div>
+
+                <div class="reassurance-item">
+                    <div class="reassurance-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Paiement sécurisé</strong>
+                        <span>CB, PayPal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section" id="boutique">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">LA BOUTIQUE</p>
+                        <h2>Nos bougies préférées</h2>
+                    </div>
+                    <a href="/templates/boutique.html" class="text-link desktop-only">Voir toute la boutique →</a>
+                </div>
+
+                <div class="products-grid" id="products-grid">
+                    <article class="product-card" data-name="Monoï de Tahiti">
+                        <div class="product-img-wrap">
+                            <span class="badge badge-dark">BEST-SELLER</span>
+                            <img src="/static/img/bougie1.jpg" alt="Bougie Monoï de Tahiti">
+                        </div>
+                        <p class="product-cat">BOUGIE · 140 G · 40 H</p>
+                        <h3>Monoï de Tahiti</h3>
+                        <p class="product-desc">Tiaré, noix de coco, vanille douce</p>
+                        <p class="product-price">24,00 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Monoï de Tahiti" data-price="24.00">Ajouter au panier</button>
+                    </article>
+
+                    <article class="product-card" data-name="Ambiance Cocooning">
+                        <div class="product-img-wrap">
+                            <img src="/static/img/Fondant1.jpg" alt="Fondant Ambiance Cocooning">
+                        </div>
+                        <p class="product-cat">FONDANT · LOT DE 6</p>
+                        <h3>Ambiance Cocooning</h3>
+                        <p class="product-desc">Musc blanc, coton frais</p>
+                        <p class="product-price">7,50 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Ambiance Cocooning" data-price="7.50">Ajouter au panier</button>
+                    </article>
+
+                    <article class="product-card" data-name="Fruits rouges">
+                        <div class="product-img-wrap">
+                            <img src="/static/img/sachet1.jpg" alt="Sachet parfumé Fruits rouges">
+                        </div>
+                        <p class="product-cat">SACHET PARFUMÉ · 100 G</p>
+                        <h3>Fruits rouges</h3>
+                        <p class="product-desc">Groseille, framboise, mûre</p>
+                        <p class="product-price">4,00 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Fruits rouges" data-price="4.00">Ajouter au panier</button>
+                    </article>
+
+                    <article class="product-card" data-name="Bougie personnalisée">
+                        <div class="product-img-wrap">
+                            <span class="badge badge-gold">SUR-MESURE</span>
+                            <img src="/static/img/bougie2.jpg" alt="Bougie personnalisée">
+                        </div>
+                        <p class="product-cat">BOUGIE PERSONNALISÉE</p>
+                        <h3>Bougie personnalisée</h3>
+                        <p class="product-desc">Étiquette, parfum, message</p>
+                        <p class="product-price">Dès 19,50 €</p>
+                        <button type="button" class="btn btn-outline btn-full add-to-cart" data-product="Bougie personnalisée" data-price="19.50">Ajouter au panier</button>
+                    </article>
+                </div>
+                <p class="products-status" id="products-status" role="status" aria-live="polite" hidden></p>
+
+                <div class="mobile-section-footer">
+                    <a href="/templates/boutique.html" class="text-link">Voir toute la boutique →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="workshop-section" id="ateliers">
+            <div class="container workshop-grid">
+                <div class="workshop-media">
+                    <img src="/static/img/photo-atelier.jpg" alt="Artisan cirier coulant de la cire lors d'un atelier bougie">
+                </div>
+
+                <div class="workshop-content">
+                    <p class="eyebrow eyebrow-light">ENTREPRISES &amp; COLLECTIVITÉS</p>
+                    <h2>Offrez à vos équipes un atelier bougie.</h2>
+                    <ul class="workshop-list">
+                        <li>De 6 à 30 personnes, dans vos locaux ou à la boutique de Lambersart</li>
+                        <li>Chacun réalise sa bougie : contenant, parfum et étiquette au choix</li>
+                        <li>Bougies personnalisées à votre logo pour vos clients et cadeaux</li>
+                    </ul>
+                    <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-light">Demander un devis</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section" id="histoire">
+            <div class="container story-grid">
+                <div class="story-content">
+                    <p class="eyebrow">NOTRE HISTOIRE</p>
+                    <h2>Victorine et Mélanie m'ont appris à cultiver mes sens.</h2>
+                    <p class="story-text">
+                        Du jardin de l'une aux fourneaux de l'autre, ce sont elles qui m'ont transmis l'amour des matières et le goût du beau. C'est leur héritage que je fais vivre ici, dans chaque bougie coulée à la main.
+                    </p>
+                    <p class="story-signature">— Romain, fondateur</p>
+                    <a href="/templates/histoire.html" class="btn btn-outline">Lire notre histoire</a>
+                </div>
+
+                <div class="story-media">
+                    <img src="/static/img/photo-produit.jpg" alt="Coffret et bougie blanche Vic & Mel">
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section">
+            <div class="container">
+                <p class="eyebrow">ILS ONT AIMÉ</p>
+                <h2>Avis clients</h2>
+
+                <div class="reviews-grid">
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="review-quote">« Commandé 15 bougies pour Noël, livraison impeccable et parfum d'une finesse rare ! »</p>
+                        <p class="review-author">Camille B. · Google</p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="review-quote">« L'atelier team-building de l'année pour notre équipe. Ambiance chaleureuse et repartis chacun avec sa création. »</p>
+                        <p class="review-author">Thomas M. · Google</p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="review-quote">« Les fondants Monoï et Fleur d'Oranger embaument toute la maison sans jamais être entêtants. »</p>
+                        <p class="review-author">Sophie L. · Google</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/templates/index.html" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/static/img/logo.png" alt="Vic &amp; Mel">
+                </a>
+                <p>Bougies &amp; fondants parfumés coulés à la main près de Lille.</p>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Boutique</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/templates/boutique.html?category=bougies#catalogue">Bougies</a></li>
+                    <li><a href="/templates/boutique.html?category=fondants#catalogue">Fondants</a></li>
+                    <li><a href="/templates/boutique.html?category=sachets#catalogue">Sachets parfumés</a></li>
+                    <li><a href="/templates/boutique.html?category=personnalisees#catalogue">Bougies personnalisées</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Ateliers &amp; entreprises</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/templates/atelier&amp;entreprise.html">Ateliers entreprises</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Cadeaux d'affaires</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#devis">Demander un devis</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>L'atelier-boutique · Lambersart</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><span>Lambersart (près de Lille)</span></li>
+                    <li><span>Mer–Sam, 10 h – 18 h</span></li>
+                    <li><a href="mailto:bonjour@vicetmel.fr">bonjour@vicetmel.fr</a></li>
+                    <li><a href="tel:+33320000000">03 20 00 00 00</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Aide &amp; mentions légales</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/livraison">Livraison &amp; retours</a></li>
+                    <li><a href="/cgv">CGV</a></li>
+                    <li><a href="/mentions-legales">Mentions légales</a></li>
+                    <li><a href="/confidentialite">Confidentialité &amp; cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/static/js/main.js" defer></script>
+</body>
+</html>
