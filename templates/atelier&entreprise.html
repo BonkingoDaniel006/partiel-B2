@@ -26,15 +26,15 @@
                 </svg>
             </button>
 
-            <a href="/" class="logo" aria-label="Vic &amp; Mel - Accueil">
+            <a href="/templates/index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
                 <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
             </a>
 
             <nav class="desktop-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="/boutique">Boutique</a></li>
-                    <li><a href="/atelier-entreprises" class="is-active" aria-current="page">Ateliers &amp; entreprises</a></li>
-                    <li><a href="/notre-histoire">Notre histoire</a></li>
+                    <li><a href="/templates/boutique.html">Boutique</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html" class="is-active" aria-current="page">Ateliers &amp; entreprises</a></li>
+                    <li><a href="/templates/histoire.html">Notre histoire</a></li>
                     <li><a href="#devis">Contact</a></li>
                 </ul>
             </nav>
@@ -78,19 +78,19 @@
             <nav aria-label="Navigation mobile">
                 <ul class="mobile-nav-list">
                     <li>
-                        <a href="/boutique" class="mobile-nav-link">
+                        <a href="/templates/boutique.html" class="mobile-nav-link">
                             <span>Boutique</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/atelier-entreprises" class="mobile-nav-link">
+                        <a href="/templates/atelier&amp;entreprise.html" class="mobile-nav-link">
                             <span>Ateliers &amp; entreprises</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/notre-histoire" class="mobile-nav-link">
+                        <a href="/templates/histoire.html" class="mobile-nav-link">
                             <span>Notre histoire</span>
                             <span class="chevron">›</span>
                         </a>
@@ -135,7 +135,7 @@
         <div class="breadcrumb-bar">
             <div class="container">
                 <nav class="breadcrumb" aria-label="Fil d'Ariane">
-                    <a href="/">Accueil</a>
+                    <a href="/templates/index.html">Accueil</a>
                     <span aria-hidden="true">›</span>
                     <span>Ateliers &amp; entreprises</span>
                 </nav>
@@ -165,7 +165,7 @@
         </section>
 
         <!-- ================= 2. NOS OFFRES ================= -->
-        <section class="offers-section">
+        <section class="offers-section" id="offres">
             <div class="container">
                 <p class="eyebrow">NOS OFFRES</p>
                 <h2>Deux façons de travailler ensemble</h2>
@@ -245,7 +245,7 @@
         </section>
 
         <!-- ================= 4. NOS RÉALISATIONS ================= -->
-        <section class="gallery-section">
+        <section class="gallery-section" id="realisations">
             <div class="container">
                 <p class="eyebrow">EN IMAGES</p>
                 <h2>Nos réalisations</h2>
@@ -360,8 +360,8 @@
     <footer class="site-footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a href="/" class="footer-logo" aria-label="Vic &amp; Mel">
-                    <img src="/static/logo.png" alt="Vic &amp; Mel">
+                <a href="/templates/index.html" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/static/img/logo.png" alt="Vic &amp; Mel">
                 </a>
                 <p>Bougies &amp; fondants parfumés coulés à la main près de Lille.</p>
             </div>
@@ -372,10 +372,10 @@
                     <span class="footer-chevron">›</span>
                 </button>
                 <ul class="footer-links">
-                    <li><a href="/boutique/bougies">Bougies</a></li>
-                    <li><a href="/boutique/fondants">Fondants</a></li>
-                    <li><a href="/boutique/diffuseurs">Diffuseurs</a></li>
-                    <li><a href="/boutique/accessoires">Accessoires</a></li>
+                    <li><a href="/templates/boutique.html?category=bougies#catalogue">Bougies</a></li>
+                    <li><a href="/templates/boutique.html?category=fondants#catalogue">Fondants</a></li>
+                    <li><a href="/templates/boutique.html?category=diffuseurs#catalogue">Diffuseurs</a></li>
+                    <li><a href="/templates/boutique.html?category=accessoires#catalogue">Accessoires</a></li>
                 </ul>
             </div>
 
