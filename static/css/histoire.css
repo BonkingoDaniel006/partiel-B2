@@ -1,0 +1,674 @@
+
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            --bg-cream: #F6F0E4;
+            --bg-cream-alt: #EFE8D9;
+            --bg-white: #FFFFFF;
+            --brown-dark: #543D28;
+            --brown-darker: #3F2D1D;
+            --text-main: #2E261E;
+            --text-muted: #6C6155;
+            --gold-accent: #C79A5B;
+            --gold-light: #DFC08E;
+            --border-light: rgba(84, 61, 40, 0.16);
+            --border-strong: rgba(84, 61, 40, 0.35);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --container-max: 1180px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.55;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: clamp(18px, 4vw, 48px);
+        }
+
+        /* ================= TYPOGRAPHIE & BOUTONS ================= */
+        .eyebrow {
+            margin: 0 0 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+
+        .eyebrow-light {
+            color: var(--gold-light);
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--brown-dark);
+            line-height: 1.14;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+        }
+
+        h2 {
+            font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 12.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            border-color: var(--brown-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brown-darker);
+            border-color: var(--brown-darker);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brown-dark);
+            border-color: var(--border-strong);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            border-color: var(--brown-dark);
+        }
+
+        /* ================= HEADER ================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-inner {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            flex: 0 0 auto;
+            width: 155px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .desktop-nav {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .desktop-nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 2.5vw, 34px);
+        }
+
+        .desktop-nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            white-space: nowrap;
+            transition: color 150ms ease;
+        }
+
+        .desktop-nav a:hover,
+        .desktop-nav a.is-active {
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        .header-utils {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background-color 150ms ease, color 150ms ease;
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(84, 61, 40, 0.08);
+            color: var(--brown-dark);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .search-bar {
+            border-top: 1px solid var(--border-light);
+            background-color: var(--bg-cream);
+            padding: 12px 0;
+        }
+
+        .search-bar[hidden] {
+            display: none;
+        }
+
+        .search-bar-inner {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 9px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background-color: #FFFFFF;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        /* ================= DRAWER MOBILE ================= */
+        .mobile-drawer {
+            position: fixed;
+            inset: 64px 0 0 0;
+            z-index: 999;
+            background-color: var(--bg-cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+
+        .mobile-drawer[hidden] {
+            display: none;
+        }
+
+        .mobile-drawer-body {
+            padding: 8px 20px 24px;
+        }
+
+        .mobile-nav-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .mobile-nav-link .chevron {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .mobile-drawer-actions {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mobile-action-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 0;
+            border: 0;
+            background: transparent;
+            font-size: 14px;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .mobile-drawer-promo {
+            background-color: var(--bg-cream-alt);
+            border-top: 1px solid var(--border-light);
+            padding: 24px 20px 28px;
+        }
+
+        .mobile-drawer-promo h3 {
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .mobile-drawer-promo p:not(.eyebrow) {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ================= FIL D'ARIANE ================= */
+        .breadcrumb-bar {
+            padding-top: 16px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb a {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--brown-dark);
+        }
+
+        /* ================= 1. HERO HISTOIRE ================= */
+        .story-hero {
+            padding: 24px 0 clamp(44px, 6vw, 68px);
+        }
+
+        .story-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: clamp(28px, 5vw, 60px);
+        }
+
+        .story-hero-copy p.story-lead {
+            margin: 18px 0 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 460px;
+        }
+
+        .story-quote-author {
+            margin: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .story-hero-media img {
+            width: 100%;
+            aspect-ratio: 4 / 3.5;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* ================= 2. SAVOIR-FAIRE & ENGAGEMENTS ================= */
+        .craft-section {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            padding: clamp(46px, 6vw, 68px) 0;
+        }
+
+        .craft-section h2 {
+            color: #FFFFFF;
+            margin-bottom: 30px;
+        }
+
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+        }
+
+        .craft-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .craft-icon {
+            color: var(--gold-light);
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .craft-item h3 {
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .craft-item p {
+            margin: 0;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.5;
+        }
+
+        /* ================= 3. ATELIER BOUTIQUE LAMBERSART ================= */
+        .atelier-visit-section {
+            padding: clamp(50px, 7vw, 76px) 0;
+        }
+
+        .atelier-visit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(28px, 5vw, 64px);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            min-height: 290px;
+            border: 1px dashed var(--border-strong);
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            gap: 12px;
+        }
+
+        .map-placeholder p {
+            margin: 0;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .map-embed {
+            width: 100%;
+            min-height: 290px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--bg-cream-alt);
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 290px;
+            border: 0;
+            display: block;
+        }
+
+        .atelier-info h2 {
+            margin-bottom: 14px;
+        }
+
+        .atelier-address {
+            margin: 0 0 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .atelier-hours {
+            margin: 0 0 22px;
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        .atelier-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ================= 4. FOOTER ================= */
+        .site-footer {
+            background-color: var(--brown-dark);
+            color: #FFFFFF;
+            padding: 46px 0 42px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            width: 140px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-brand p {
+            margin: 0;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 210px;
+        }
+
+        .footer-heading {
+            width: 100%;
+            padding: 0 0 10px;
+            border: 0;
+            background: transparent;
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .footer-chevron {
+            display: none;
+        }
+
+        .footer-links {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .footer-links a,
+        .footer-links span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.78);
+            transition: color 150ms ease;
+        }
+
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+
+        /* ================= RESPONSIVE MOBILE (≤ 860px) ================= */
+        @media (max-width: 860px) {
+            .header-inner {
+                height: 64px;
+            }
+
+            .desktop-nav,
+            .hide-mobile {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: grid;
+            }
+
+            .logo {
+                width: 130px;
+                height: 40px;
+            }
+
+            .logo img {
+                object-position: center;
+            }
+
+            .story-hero {
+                padding: 16px 0 36px;
+            }
+
+            .story-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            /* Sur mobile, la photo passe sous le texte comme sur la maquette */
+            .story-hero-media {
+                order: 2;
+            }
+
+            .craft-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px 18px;
+            }
+
+            .atelier-visit-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .map-placeholder,
+            .map-embed,
+            .map-embed iframe {
+                min-height: 220px;
+                height: 220px;
+            }
+
+            .atelier-actions {
+                flex-direction: column;
+            }
+
+            .atelier-actions .btn {
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-brand {
+                padding-bottom: 22px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .footer-col {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .footer-heading {
+                padding: 16px 0;
+                pointer-events: auto;
+                cursor: pointer;
+            }
+
+            .footer-chevron {
+                display: inline-block;
+                font-size: 18px;
+                transition: transform 200ms ease;
+            }
+
+            .footer-col.is-open .footer-chevron {
+                transform: rotate(90deg);
+            }
+
+            .footer-links {
+                display: none;
+                padding-bottom: 16px;
+            }
+
+            .footer-col.is-open .footer-links {
+                display: flex;
+            }
+        }
