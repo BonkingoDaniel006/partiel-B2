@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
-import com.cwa.crud_java.dto.VehiculeRequest;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -17,7 +16,25 @@ public class ProduitService {
     public ProduitService(ProduitRepository repository) {
         this.repository = repository;
     }
-    
+
+    @Transactional(readOnly = true)
+    public List<ProduitResponse> lister() {
+        return repository.findAll().stream()
+            .map(this::versResponse)
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProduitResponse> listerAleatoires() {
+        return repository.findQuatreAleatoires().stream()
+            .map(this::versResponse)
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ProduitResponse trouver(Long id) {
+        return versResponse(trouverEntite(id));
+    }
 
     private Produit trouverEntite(Long id) {
         return repository.findById(id).orElseThrow(() ->
@@ -41,7 +58,7 @@ public class ProduitService {
     private ProduitResponse versResponse(Produit produit) {
         return new ProduitResponse(
             produit.getId(), produit.getNom(), produit.getType(),
-            vehicule.getPrix(), vehicule.getDescription()
+            produit.getPrix(), produit.getDescription()
         );
     }
 }

@@ -23,11 +23,10 @@ public class Produit {
     @Column(nullable = false, unique = true, length = 250)
     private String description;
 
-    protected Vehicule() {
-        // Constructeur sans argument requis par JPA.
+    protected Produit() {
     }
 
-    public Vehicule(String nom, String type, Integer prix, String description) {
+    public Produit(String nom, String type, Integer prix, String description) {
         this.nom = nom;
         this.type = type;
         this.prix = prix;
@@ -38,6 +37,6 @@ public class Produit {
     public String getNom() { return nom; }
     public String getType() { return type; }
     public Integer getPrix() { return prix; }
-    public String getDescription() { return Description; }
+    public String getDescription() { return description; }
 
 }

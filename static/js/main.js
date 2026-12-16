@@ -30,7 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchBar = document.getElementById("search-bar");
     const searchInput = document.getElementById("search-input");
     const searchSubmit = document.getElementById("search-submit");
-    const productCards = document.querySelectorAll(".product-card");
+    const productsGrid = document.getElementById("products-grid");
+    const productsStatus = document.getElementById("products-status");
 
     function openSearch() {
         setDrawerState(false);
@@ -47,17 +48,122 @@ document.addEventListener("DOMContentLoaded", () => {
 
     mobileSearchTrigger?.addEventListener("click", openSearch);
 
-    function filterProducts() {
+    function filterProducts(scrollToProducts = false) {
         const query = (searchInput?.value || "").trim().toLowerCase();
-        productCards.forEach((card) => {
+        productsGrid?.querySelectorAll(".product-card").forEach((card) => {
             const text = card.textContent.toLowerCase();
             card.classList.toggle("is-hidden", query.length > 0 && !text.includes(query));
         });
-        document.getElementById("boutique")?.scrollIntoView({ behavior: "smooth" });
+        if (scrollToProducts) {
+            document.getElementById("boutique")?.scrollIntoView({ behavior: "smooth" });
+        }
     }
 
-    searchInput?.addEventListener("input", filterProducts);
-    searchSubmit?.addEventListener("click", filterProducts);
+    searchInput?.addEventListener("input", () => filterProducts(true));
+    searchSubmit?.addEventListener("click", () => filterProducts(true));
+
+    function imageForType(type) {
+        const normalizedType = type
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+
+        if (normalizedType.includes("fondant")) return "/static/img/Fondant1.jpg";
+        if (normalizedType.includes("sachet") || normalizedType.includes("poudre")) {
+            return "/static/img/sachet1.jpg";
+        }
+        if (normalizedType.includes("diffuseur")) return "/static/img/hero-bougie.jpg";
+        if (normalizedType.includes("bougie")) return "/static/img/bougie1.jpg";
+        return "/static/img/photo-produit.jpg";
+    }
+
+    function createProductCard(product) {
+        if (
+            !product ||
+            typeof product.nom !== "string" ||
+            typeof product.type !== "string" ||
+            typeof product.description !== "string" ||
+            !Number.isFinite(Number(product.prix))
+        ) {
+            throw new Error("L’API a renvoyé un produit avec des données invalides.");
+        }
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.dataset.name = product.nom;
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "product-img-wrap";
+        const image = document.createElement("img");
+        image.src = imageForType(product.type);
+        image.alt = product.nom;
+        imageWrap.append(image);
+
+        const category = document.createElement("p");
+        category.className = "product-cat";
+        category.textContent = product.type.toLocaleUpperCase("fr-FR");
+
+        const name = document.createElement("h3");
+        name.textContent = product.nom;
+
+        const description = document.createElement("p");
+        description.className = "product-desc";
+        description.textContent = product.description;
+
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = new Intl.NumberFormat("fr-FR", {
+            style: "currency",
+            currency: "EUR",
+        }).format(Number(product.prix));
+
+        const addButton = document.createElement("button");
+        addButton.type = "button";
+        addButton.className = "btn btn-outline btn-full add-to-cart";
+        addButton.dataset.product = product.nom;
+        addButton.dataset.price = String(product.prix);
+        addButton.textContent = "Ajouter au panier";
+
+        card.append(imageWrap, category, name, description, price, addButton);
+        return card;
+    }
+
+    async function loadRandomProducts() {
+        if (!productsGrid || !productsStatus) return;
+
+        productsGrid.replaceChildren();
+        productsGrid.setAttribute("aria-busy", "true");
+        productsStatus.textContent = "Chargement des produits…";
+        productsStatus.hidden = false;
+
+        try {
+            const response = await fetch("http://localhost:8080/api/produits/aleatoires");
+            if (!response.ok) {
+                throw new Error(`L’API produits a répondu avec le statut ${response.status}.`);
+            }
+
+            const products = await response.json();
+            if (!Array.isArray(products)) {
+                throw new Error("L’API produits a renvoyé une réponse invalide.");
+            }
+
+            productsGrid.replaceChildren(...products.slice(0, 4).map(createProductCard));
+            if (products.length === 0) {
+                productsStatus.textContent = "Aucun produit n’est disponible pour le moment.";
+            } else {
+                productsStatus.hidden = true;
+            }
+            filterProducts();
+        } catch (error) {
+            console.error("Impossible de charger les produits depuis l’API.", error);
+            productsStatus.textContent =
+                "Les produits n’ont pas pu être chargés. Vérifiez que l’API est démarrée.";
+        } finally {
+            productsGrid.removeAttribute("aria-busy");
+        }
+    }
+
+    loadRandomProducts();
 
     let cartCount = 0;
     const cartBadge = document.getElementById("cart-count");
@@ -74,16 +180,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 2600);
     }
 
-    document.querySelectorAll(".add-to-cart").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            cartCount += 1;
-            if (cartBadge) {
-                cartBadge.textContent = String(cartCount);
-                cartBadge.hidden = false;
-            }
-            const name = btn.dataset.product || "Produit";
-            showToast(`« ${name} » a été ajouté à votre panier.`);
-        });
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const btn = event.target.closest(".add-to-cart");
+        if (!btn) return;
+
+        cartCount += 1;
+        if (cartBadge) {
+            cartBadge.textContent = String(cartCount);
+            cartBadge.hidden = false;
+        }
+        const name = btn.dataset.product || "Produit";
+        showToast(`« ${name} » a été ajouté à votre panier.`);
     });
 
     document.querySelectorAll(".footer-heading").forEach((heading) => {

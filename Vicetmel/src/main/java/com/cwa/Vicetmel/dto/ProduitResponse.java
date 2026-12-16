@@ -1,6 +1,6 @@
 package com.cwa.Vicetmel.dto;
 
-public record produitResponse(
+public record ProduitResponse(
     Long id, String nom, String type, Integer prix, String description
 ) {
 }
