@@ -1,0 +1,55 @@
+{
+  "buttonIcons": {
+    "add_to_cart": {
+      "icon": "shopping-bag",
+      "position": "right",
+      "size": 16,
+      "ariaLabel": "Ajouter au panier"
+    },
+    "book_workshop": {
+      "icon": "calendar",
+      "position": "right",
+      "size": 16,
+      "ariaLabel": "Réserver un atelier"
+    },
+    "discover_link": {
+      "icon": "arrow-right",
+      "position": "right",
+      "size": 16,
+      "ariaLabel": "Découvrir"
+    },
+    "call_workshop": {
+      "icon": "phone",
+      "position": "right",
+      "size": 16,
+      "ariaLabel": "Appeler l'atelier"
+    },
+    "request_quote": {
+      "icon": "file-text",
+      "position": "right",
+      "size": 16,
+      "ariaLabel": "Demander un devis"
+    },
+    "send_request": {
+      "icon": "send",
+      "position": "right",
+      "size": 16,
+      "ariaLabel": "Envoyer ma demande"
+    }
+  },
+  "buttons": [
+    { "page": "accueil", "label": "Découvrir la boutique", "iconKey": "discover_link" },
+    { "page": "accueil", "label": "Réserver un atelier", "iconKey": "book_workshop" },
+    { "page": "accueil", "label": "Ajouter au panier", "iconKey": "add_to_cart" },
+    { "page": "accueil", "label": "Découvrir les ateliers", "iconKey": "discover_link" },
+    { "page": "accueil", "label": "Lire notre Histoire", "iconKey": "discover_link" },
+    { "page": "ateliers", "label": "Réserver un atelier", "iconKey": "book_workshop" },
+    { "page": "ateliers", "label": "Appeler l'atelier", "iconKey": "call_workshop" },
+    { "page": "ateliers", "label": "Réserver une place", "iconKey": "book_workshop" },
+    { "page": "ateliers", "label": "Demander un devis", "iconKey": "request_quote" },
+    { "page": "ateliers", "label": "Envoyer ma demande", "iconKey": "send_request" },
+    { "page": "fiche-produit", "label": "Ajouter au panier", "iconKey": "add_to_cart" },
+    { "page": "boutique", "label": "Ajouter au panier", "iconKey": "add_to_cart" },
+    { "page": "boutique-mobile", "label": "Ajouter", "iconKey": "add_to_cart" }
+  ]
+}

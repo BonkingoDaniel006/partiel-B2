@@ -141,6 +141,13 @@ h2 {
     background-color: #FFFFFF;
 }
 
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+}
+
 .text-link {
     font-size: 13.5px;
     font-weight: 600;

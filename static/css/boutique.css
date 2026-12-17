@@ -126,6 +126,13 @@ h1 {
     border-color: var(--brown-dark);
 }
 
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+}
+
 .site-header {
     position: sticky;
     top: 0;
@@ -765,6 +772,12 @@ h1 {
     .add-to-cart {
         padding: 8px 10px;
         font-size: 12px;
+        gap: 6px;
+    }
+
+    .add-to-cart .btn-icon {
+        width: 15px;
+        height: 15px;
     }
 
     .footer-grid {

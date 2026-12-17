@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const redirectParam = new URLSearchParams(window.location.search).get("redirect");
-    const redirectTarget = api.sanitizeRedirect(redirectParam, "/templates/compte.html");
+    const redirectTarget = api.sanitizeRedirect(redirectParam, "compte.html");
 
     api.getCurrentUser().then((user) => {
         if (user) {

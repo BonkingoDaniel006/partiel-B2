@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informations &amp; mentions légales — Vic &amp; Mel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/histoire.css">
+</head>
+<body>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="icon-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" hidden>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="boutique.html">Boutique</a></li>
+                    <li><a href="atelier&amp;entreprise.html">Ateliers &amp; entreprises</a></li>
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-utils">
+                <button type="button" class="icon-btn hide-mobile" id="search-toggle" aria-label="Rechercher" title="Rechercher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <a href="compte.html" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <a href="panier.html" class="icon-btn" aria-label="Panier" title="Panier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+            <div class="container search-bar-inner">
+                <input type="search" id="search-input" placeholder="Rechercher une bougie, un parfum, un atelier..." aria-label="Rechercher">
+                <button type="button" class="btn btn-primary btn-sm" id="search-submit">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-body">
+            <nav aria-label="Navigation mobile">
+                <ul class="mobile-nav-list">
+                    <li><a href="boutique.html" class="mobile-nav-link"><span>Boutique</span><span class="chevron">›</span></a></li>
+                    <li><a href="atelier&amp;entreprise.html" class="mobile-nav-link"><span>Ateliers &amp; entreprises</span><span class="chevron">›</span></a></li>
+                    <li><a href="histoire.html" class="mobile-nav-link"><span>Notre histoire</span><span class="chevron">›</span></a></li>
+                    <li><a href="contact.html" class="mobile-nav-link"><span>Contact</span><span class="chevron">›</span></a></li>
+                </ul>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <button type="button" class="mobile-action-item" id="mobile-search-trigger">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Rechercher un produit</span>
+                </button>
+                <a href="compte.html" class="mobile-action-item">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mon compte</span>
+                </a>
+            </div>
+        </div>
+        <div class="mobile-drawer-promo">
+            <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
+            <h3>Un atelier bougie pour votre équipe</h3>
+            <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+            <a href="atelier&amp;entreprise.html#devis" class="btn btn-primary" data-icon="book_workshop">Organiser un atelier</a>
+        </div>
+    </div>
+
+    <main>
+        <div class="breadcrumb-bar">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="index.html">Accueil</a>
+                    <span aria-hidden="true">›</span>
+                    <span>Informations &amp; mentions légales</span>
+                </nav>
+            </div>
+        </div>
+
+        <section class="story-hero">
+            <div class="container">
+                <p class="eyebrow">INFORMATIONS PRATIQUES</p>
+                <h1>Livraison, FAQ et mentions légales</h1>
+                <p class="story-lead">Tout savoir sur la préparation de vos commandes, l'entretien de vos bougies artisanales et la protection de vos données personnelles.</p>
+            </div>
+        </section>
+
+        <section class="atelier-visit-section" id="livraison">
+            <div class="container">
+                <p class="eyebrow">EXPÉDITION &amp; RETRAIT</p>
+                <h2>Livraison &amp; retours</h2>
+                <p>Les commandes sont préparées et expédiées sous 48 h ouvrées depuis notre atelier de Lambersart. Le retrait sur place à l'atelier-boutique est gratuit.</p>
+                <p>La livraison à domicile est proposée au tarif forfaitaire de 4,90 €. Vous disposez de 14 jours après réception pour retourner un produit non utilisé dans son emballage d'origine.</p>
+            </div>
+        </section>
+
+        <section class="atelier-visit-section" id="faq">
+            <div class="container">
+                <p class="eyebrow">ENTRETIEN &amp; SÉCURITÉ</p>
+                <h2>Questions fréquentes (FAQ)</h2>
+                <p><strong>Comment profiter au mieux de ma bougie ?</strong> Lors du premier allumage, laissez fondre toute la surface de la cire (environ 2 h) pour éviter qu'elle ne se creuse, et recoupez la mèche à 5 mm avant chaque utilisation.</p>
+                <p><strong>Quelles matières utilisez-vous ?</strong> Cire 100 % végétale sans paraffine, sans CMR et parfums élaborés à Grasse.</p>
+            </div>
+        </section>
+
+        <section class="atelier-visit-section" id="cgv">
+            <div class="container">
+                <p class="eyebrow">CONDITIONS DE VENTE</p>
+                <h2>Conditions générales de vente (CGV)</h2>
+                <p>Les prix affichés sur la boutique sont indiqués en euros TTC. La validation de commande nécessite un compte client afin de suivre l'état de préparation et retrouver l'historique des achats.</p>
+            </div>
+        </section>
+
+        <section class="atelier-visit-section" id="mentions-legales">
+            <div class="container">
+                <p class="eyebrow">ÉDITEUR DU SITE</p>
+                <h2>Mentions légales</h2>
+                <p>Vic &amp; Mel — Atelier artisanal de bougies et senteurs, Lambersart (59130), France. Contact : <a href="mailto:contact@vicetmel.fr">contact@vicetmel.fr</a>.</p>
+            </div>
+        </section>
+
+        <section class="atelier-visit-section" id="confidentialite">
+            <div class="container">
+                <p class="eyebrow">RGPD</p>
+                <h2>Confidentialité &amp; cookies</h2>
+                <p>Les données collectées lors de la création de compte servent exclusivement à la gestion de vos commandes et adresses de livraison. Vous pouvez exporter ou supprimer vos données à tout moment depuis la page <a href="compte.html">Mon compte</a>.</p>
+                <p>Seuls des cookies techniques essentiels (session d'authentification HttpOnly et protection CSRF) sont utilisés.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container footer-grid">
+            <div class="wire-box footer-brand">
+                <a class="footer-logo" href="index.html" aria-label="Vic &amp; Mel">
+                    <img src="/static/img/logo.png" alt="Vic &amp; Mel">
+                </a>
+                <p>Bougies &amp; fondants parfumés coulés à la main près de Lille.</p>
+            </div>
+            <div class="wire-box footer-column">
+                <h2 class="footer-heading">Boutique</h2>
+                <ul class="footer-links">
+                    <li><a href="boutique.html?category=bougies#catalogue">Bougies</a></li>
+                    <li><a href="boutique.html?category=fondants#catalogue">Fondants</a></li>
+                    <li><a href="boutique.html?category=sachets#catalogue">Sachets parfumés</a></li>
+                    <li><a href="boutique.html?category=personnalisees#catalogue">Bougies personnalisées</a></li>
+                </ul>
+            </div>
+            <div class="wire-box footer-column">
+                <h2 class="footer-heading">Ateliers &amp; entreprises</h2>
+                <ul class="footer-links">
+                    <li><a href="atelier&amp;entreprise.html">Ateliers entreprises</a></li>
+                    <li><a href="atelier&amp;entreprise.html#offres">Bougies personnalisées</a></li>
+                    <li><a href="atelier&amp;entreprise.html#devis">Demander un devis</a></li>
+                </ul>
+            </div>
+            <div class="wire-box footer-column">
+                <h2 class="footer-heading">L'atelier-boutique · Lambersart</h2>
+                <ul class="footer-links">
+                    <li>Lambersart (près de Lille)</li>
+                    <li>Mer–Sam, 10 h – 18 h</li>
+                    <li><a href="mailto:contact@vicetmel.fr">contact@vicetmel.fr</a></li>
+                    <li><a href="tel:+33320000000">03 20 00 00 00</a></li>
+                </ul>
+            </div>
+            <div class="wire-box footer-column">
+                <h2 class="footer-heading">Aide &amp; mentions légales</h2>
+                <ul class="footer-links">
+                    <li><a href="informations.html#livraison">Livraison &amp; retours</a></li>
+                    <li><a href="informations.html#cgv">CGV</a></li>
+                    <li><a href="informations.html#mentions-legales">Mentions légales</a></li>
+                    <li><a href="informations.html#confidentialite">Confidentialité &amp; cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/button-icons.js" defer></script>
+    <script src="/static/js/histoire.js"></script>
+</body>
+</html>
+

@@ -2,11 +2,18 @@
     const CART_STORAGE_KEY = "vicetmel_cart_v1";
     const SAFE_IMAGE_PATTERN = /^\/static\/img\/[A-Za-z0-9._-]+$/;
     const REDIRECT_ALLOWLIST = {
-        panier: "/templates/panier.html",
-        compte: "/templates/compte.html",
-        boutique: "/templates/boutique.html",
-        accueil: "/templates/index.html",
+        panier: "panier.html",
+        compte: "compte.html",
+        boutique: "boutique.html",
+        accueil: "index.html",
+        authentification: "authentification.html",
     };
+
+    function resolvePageUrl(pageFile) {
+        const clean = String(pageFile || "index.html").replace(/^\/+/, "");
+        const prefix = window.location.pathname.startsWith("/templates/") ? "/templates/" : "/";
+        return `${prefix}${clean}`;
+    }
 
     const PROD_API_BASE_URL = "https://api-vicetmel.onrender.com";
 
@@ -112,12 +119,12 @@
         }
     }
 
-    function sanitizeRedirect(rawTarget, fallback = "/templates/compte.html") {
-        if (typeof rawTarget !== "string") return fallback;
-        const key = rawTarget.trim().toLowerCase();
-        return Object.prototype.hasOwnProperty.call(REDIRECT_ALLOWLIST, key)
+    function sanitizeRedirect(rawTarget, fallback = "compte.html") {
+        const key = typeof rawTarget === "string" ? rawTarget.trim().toLowerCase() : "";
+        const target = Object.prototype.hasOwnProperty.call(REDIRECT_ALLOWLIST, key)
             ? REDIRECT_ALLOWLIST[key]
             : fallback;
+        return resolvePageUrl(target);
     }
 
     function sanitizeCartItem(item) {
@@ -226,6 +233,7 @@
 
     window.VicetmelApi = {
         API_BASE_URL,
+        resolvePageUrl,
         resolveSafeImage,
         getCsrfToken,
         apiFetch,

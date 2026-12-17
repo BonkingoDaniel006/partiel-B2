@@ -15,39 +15,52 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 public class PageController {
 
-    @GetMapping(value = "/boutique", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = "/index.html", produces = MediaType.TEXT_HTML_VALUE)
+    public ResponseEntity<String> indexHtml() {
+        return serveTemplate("index.html");
+    }
+
+    @GetMapping(value = {"/boutique", "/boutique.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> boutique() {
         return serveTemplate("boutique.html");
     }
 
-    @GetMapping(value = "/atelier-entreprises", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = {"/atelier-entreprises", "/atelier&entreprise.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> ateliers() {
         return serveTemplate("atelier&entreprise.html");
     }
 
-    @GetMapping(value = "/notre-histoire", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = {"/notre-histoire", "/histoire", "/histoire.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> histoire() {
         return serveTemplate("histoire.html");
     }
 
-    @GetMapping(value = "/contact", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = {"/contact", "/contact.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> contact() {
         return serveTemplate("contact.html");
     }
 
-    @GetMapping(value = "/compte", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = {"/compte", "/compte.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> compte() {
         return serveTemplate("compte.html");
     }
 
-    @GetMapping(value = "/authentification", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = {"/authentification", "/authentification.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> authentification() {
         return serveTemplate("authentification.html");
     }
 
-    @GetMapping(value = "/panier", produces = MediaType.TEXT_HTML_VALUE)
+    @GetMapping(value = {"/panier", "/panier.html"}, produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> panier() {
         return serveTemplate("panier.html");
+    }
+
+    @GetMapping(
+        value = {"/informations.html", "/livraison", "/faq", "/cgv", "/mentions-legales", "/confidentialite"},
+        produces = MediaType.TEXT_HTML_VALUE
+    )
+    public ResponseEntity<String> informations() {
+        return serveTemplate("informations.html");
     }
 
     private ResponseEntity<String> serveTemplate(String fileName) {
@@ -69,4 +82,3 @@ public class PageController {
         }
     }
 }
-
