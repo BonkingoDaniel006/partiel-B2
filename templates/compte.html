@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon compte — Vic &amp; Mel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/compte.css">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="icon-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" hidden>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="/" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="/boutique">Boutique</a></li>
+                    <li><a href="/atelier-entreprises">Ateliers</a></li>
+                    <li><a href="/notre-histoire">Notre histoire</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-utils">
+                <button type="button" class="icon-btn hide-mobile" id="search-toggle" aria-label="Rechercher" title="Rechercher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+
+                <a href="/compte" class="icon-btn hide-mobile is-active" aria-label="Mon compte" title="Mon compte" aria-current="page">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <a href="/panier" class="icon-btn" aria-label="Panier" title="Panier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+            <div class="container search-bar-inner">
+                <input type="search" id="search-input" placeholder="Rechercher une bougie, un parfum, un atelier..." aria-label="Rechercher">
+                <button type="button" class="btn btn-primary btn-sm" id="search-submit">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MENU MOBILE PLEIN ÉCRAN ================= -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-body">
+            <nav aria-label="Navigation mobile">
+                <ul class="mobile-nav-list">
+                    <li>
+                        <a href="/boutique" class="mobile-nav-link">
+                            <span>Boutique</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/atelier-entreprises" class="mobile-nav-link">
+                            <span>Ateliers &amp; entreprises</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/notre-histoire" class="mobile-nav-link">
+                            <span>Notre histoire</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/contact" class="mobile-nav-link">
+                            <span>Contact</span>
+                            <span class="chevron">›</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-drawer-actions">
+                <button type="button" class="mobile-action-item" id="mobile-search-trigger">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Rechercher un produit</span>
+                </button>
+                <a href="/compte" class="mobile-action-item">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mon compte</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="mobile-drawer-promo">
+            <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
+            <h3>Un atelier bougie pour votre équipe</h3>
+            <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
+            <a href="/atelier-entreprises#devis" class="btn btn-primary btn-full">Organiser un atelier</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= FIL D'ARIANE & ENTÊTE ================= -->
+        <div class="breadcrumb-bar">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="/">Accueil</a>
+                    <span aria-hidden="true">›</span>
+                    <span>Mon compte</span>
+                </nav>
+            </div>
+        </div>
+
+        <section class="account-intro">
+            <div class="container">
+                <h1 id="greeting-title">Bonjour Camille</h1>
+                <p>Retrouvez vos commandes, vos adresses et vos informations personnelles.</p>
+            </div>
+        </section>
+
+        <!-- ================= TABLEAU DE BORD COMPTE ================= -->
+        <section class="account-section">
+            <div class="container account-layout">
+                <!-- Menu latéral -->
+                <nav class="account-nav" aria-label="Navigation du compte">
+                    <button type="button" class="account-nav-btn is-active" data-target="dashboard">Tableau de bord</button>
+                    <button type="button" class="account-nav-btn" data-target="orders">Mes commandes</button>
+                    <button type="button" class="account-nav-btn" data-target="addresses">Mes adresses</button>
+                    <button type="button" class="account-nav-btn" data-target="info">Mes informations</button>
+                    <button type="button" class="account-nav-btn logout-btn" id="logout-btn">Se déconnecter</button>
+                </nav>
+
+                <!-- Contenu principal -->
+                <div class="account-content">
+                    <!-- Carte Dernière commande -->
+                    <article class="account-card" id="section-orders">
+                        <div class="card-header-row">
+                            <div>
+                                <p class="eyebrow">DERNIÈRE COMMANDE</p>
+                                <h2 class="order-number">N° VM-2026-0142 · 12 décembre 2026</h2>
+                            </div>
+                            <span class="status-badge">PRÊTE AU RETRAIT</span>
+                        </div>
+
+                        <div class="order-lines">
+                            <div class="order-line">
+                                <span class="order-line-name"><strong>1 ×</strong>Bougie 190 g · Monoï de Tahiti</span>
+                                <span class="order-line-price">24,00 €</span>
+                            </div>
+                            <div class="order-line">
+                                <span class="order-line-name"><strong>2 ×</strong>Fondant 10 g · Ambiance Cocooning</span>
+                                <span class="order-line-price">3,00 €</span>
+                            </div>
+                        </div>
+
+                        <div class="order-total-row">
+                            <span class="label">Total TTC · retrait gratuit à Lambersart</span>
+                            <span class="value">27,00 €</span>
+                        </div>
+
+                        <div class="order-actions">
+                            <button type="button" class="btn btn-outline btn-sm" id="view-order-btn">Voir le détail →</button>
+                            <button type="button" class="text-link" id="all-orders-btn">Toutes mes commandes →</button>
+                        </div>
+                    </article>
+
+                    <!-- Grille Mes informations / Adresse & RGPD -->
+                    <div class="account-lower-grid">
+                        <!-- Mes informations -->
+                        <article class="account-card" id="section-info">
+                            <h2>Mes informations</h2>
+
+                            <form class="info-form" id="info-form" novalidate>
+                                <div class="form-field">
+                                    <label for="first-name">Prénom</label>
+                                    <input type="text" id="first-name" name="firstName" value="Camille" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="last-name">Nom</label>
+                                    <input type="text" id="last-name" name="lastName" value="Martin" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="email">Adresse e-mail</label>
+                                    <input type="email" id="email" name="email" value="camille.martin@exemple.fr" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="phone">Téléphone (facultatif)</label>
+                                    <input type="tel" id="phone" name="phone" value="06 00 00 00 00">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-full">
+                                    <span>Enregistrer</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                        <polyline points="7 3 7 8 15 8"></polyline>
+                                    </svg>
+                                </button>
+
+                                <div class="password-link-wrap">
+                                    <button type="button" class="text-link text-link-underline" id="change-password-btn">Modifier mon mot de passe</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Adresse de livraison & Mes données -->
+                        <article class="account-card" id="section-addresses">
+                            <div class="address-block">
+                                <h2>Adresse de livraison</h2>
+                                <p id="address-display">
+                                    Camille Martin<br>
+                                    12 rue des Exemples<br>
+                                    59000 Lille<br>
+                                    France
+                                </p>
+                                <button type="button" class="text-link text-link-underline" id="edit-address-btn">Modifier l'adresse</button>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <div class="gdpr-block">
+                                <h3>Mes données</h3>
+                                <p>Vous pouvez télécharger ou supprimer vos données à tout moment (RGPD).</p>
+
+                                <div class="gdpr-actions">
+                                    <button type="button" class="text-link text-link-underline" id="download-data-btn">
+                                        <span>Télécharger mes données</span>
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7 10 12 15 17 10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="text-link text-link-underline text-link-danger" id="delete-account-btn">Supprimer mon compte</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/img/logo.png" alt="Vic &amp; Mel">
+                </a>
+                <p>Bougies artisanales coulées à la main près de Lille.</p>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Boutique</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/boutique">Bougies</a></li>
+                    <li><a href="/boutique">Fondants</a></li>
+                    <li><a href="/boutique">Diffuseurs</a></li>
+                    <li><a href="/boutique">Accessoires</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Ateliers</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/atelier-entreprises">Atelier découverte</a></li>
+                    <li><a href="/atelier-entreprises#offres">Bougies personnalisées</a></li>
+                    <li><a href="/atelier-entreprises">Atelier en entreprise</a></li>
+                    <li><a href="/atelier-entreprises#devis">Réserver un atelier</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>L'atelier-boutique</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><span>Lambersart (59130)</span></li>
+                    <li><span>Mar–ven 14h30–19h · sam 10h–19h</span></li>
+                    <li><a href="mailto:contact@vicetmel.fr">contact@vicetmel.fr</a></li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram · Facebook</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <button type="button" class="footer-heading" aria-expanded="false">
+                    <span>Infos</span>
+                    <span class="footer-chevron">›</span>
+                </button>
+                <ul class="footer-links">
+                    <li><a href="/livraison">Livraison &amp; retours</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/mentions-legales">Mentions légales · CGV</a></li>
+                    <li><a href="/confidentialite">Confidentialité &amp; cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/static/js/compte.js"></script>
+</body>
+</html>
