@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
             renderOrders(orders);
         } catch (error) {
             if (error.status === 401) {
-                window.location.replace("/templates/authentification.html?redirect=compte");
+                window.location.replace(api.resolvePageUrl("authentification.html?redirect=compte"));
                 return;
             }
             showToast(error.message || "Impossible de charger votre compte.");
@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             await api.apiFetch("/api/auth/logout", { method: "POST" });
         } finally {
-            window.location.assign("/templates/authentification.html");
+            window.location.assign(api.resolvePageUrl("authentification.html"));
         }
     });
 
@@ -430,7 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             showToast("Votre compte a bien été supprimé.");
             window.setTimeout(() => {
-                window.location.assign("/templates/index.html");
+                window.location.assign(api.resolvePageUrl("index.html"));
             }, 500);
         } catch (error) {
             if (deleteError) {

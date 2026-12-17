@@ -132,12 +132,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const addButton = document.createElement("button");
         addButton.type = "button";
         addButton.className = "btn btn-outline btn-full add-to-cart";
+        addButton.dataset.icon = "add_to_cart";
         addButton.dataset.id = String(product.id ?? "");
         addButton.dataset.product = product.nom;
         addButton.dataset.description = product.description;
         addButton.dataset.price = String(product.prix);
         addButton.dataset.image = safeImage;
         addButton.textContent = "Ajouter au panier";
+        window.VicetmelIcons?.decorateButton(addButton, "add_to_cart");
 
         card.append(imageWrap, category, name, description, price, addButton);
         return card;
