@@ -36,12 +36,12 @@ public class SecurityConfig {
 
     private static final String CSP_POLICY =
         "default-src 'self'; "
-            + "script-src 'self'; "
+            + "script-src 'self' https://js.stripe.com; "
             + "style-src 'self' https://fonts.googleapis.com; "
             + "font-src 'self' https://fonts.gstatic.com; "
             + "img-src 'self' data:; "
-            + "frame-src https://www.openstreetmap.org; "
-            + "connect-src 'self' https://api-vicetmel.onrender.com https://vicetmel.onrender.com; "
+            + "frame-src https://www.openstreetmap.org https://js.stripe.com https://hooks.stripe.com; "
+            + "connect-src 'self' https://api-vicetmel.onrender.com https://vicetmel.onrender.com https://api.stripe.com; "
             + "object-src 'none'; "
             + "base-uri 'self'; "
             + "frame-ancestors 'none'; "
@@ -87,6 +87,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf
                 .csrfTokenRepository(csrfRepository)
                 .csrfTokenRequestHandler(new EagerCsrfTokenRequestHandler())
+                .ignoringRequestMatchers("/api/paiement/webhook")
             )
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
@@ -139,7 +140,8 @@ public class SecurityConfig {
                     "/favicon.ico",
                     "/api/produits",
                     "/api/produits/**",
-                    "/api/auth/csrf"
+                    "/api/auth/csrf",
+                    "/api/paiement/config"
                 ).permitAll()
                 .requestMatchers(
                     HttpMethod.POST,
@@ -147,7 +149,8 @@ public class SecurityConfig {
                     "/api/auth/login",
                     "/api/auth/logout",
                     "/api/auth/forgot-password",
-                    "/api/auth/reset-password"
+                    "/api/auth/reset-password",
+                    "/api/paiement/webhook"
                 ).permitAll()
                 .anyRequest().authenticated()
             )

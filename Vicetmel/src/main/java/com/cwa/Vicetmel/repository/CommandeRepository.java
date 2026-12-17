@@ -14,6 +14,12 @@ public interface CommandeRepository extends JpaRepository<Commande, Long> {
     @EntityGraph(attributePaths = "lignes")
     Optional<Commande> findByIdAndUtilisateurId(Long id, Long utilisateurId);
 
+    @EntityGraph(attributePaths = "lignes")
+    Optional<Commande> findByStripePaymentIntentId(String stripePaymentIntentId);
+
+    @EntityGraph(attributePaths = "lignes")
+    Optional<Commande> findByStripePaymentIntentIdAndUtilisateurId(String stripePaymentIntentId, Long utilisateurId);
+
     void deleteByUtilisateurId(Long utilisateurId);
 }
 
