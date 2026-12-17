@@ -1,5 +1,6 @@
 
-package com.cwa.Vicetmel;
+package com.cwa.Vicetmel.controller;
+
 
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
