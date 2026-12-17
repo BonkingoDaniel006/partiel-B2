@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const API_BASE_URL = window.location.port === "8080" ? "" : "http://localhost:8080";
+    const ITEMS_PER_PAGE = 8;
+
     const menuToggle = document.getElementById("menu-toggle");
     const mobileDrawer = document.getElementById("mobile-drawer");
     const iconBurger = menuToggle?.querySelector(".icon-burger");
@@ -21,6 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
         setDrawerState(!isOpen);
     });
 
+    mobileDrawer?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setDrawerState(false));
+    });
+
     const searchToggle = document.getElementById("search-toggle");
     const mobileSearchTrigger = document.getElementById("mobile-search-trigger");
     const searchBar = document.getElementById("search-bar");
@@ -40,13 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput?.focus();
     });
 
-    searchClear?.addEventListener("click", () => {
-        if (searchInput) searchInput.value = "";
-        applyFilters();
-    });
-
     const grid = document.getElementById("products-grid");
-    const cards = Array.from(document.querySelectorAll(".product-card"));
+    const productsStatus = document.getElementById("products-status");
     const pillButtons = document.querySelectorAll(".pill-btn");
     const scentSelect = document.getElementById("filter-scent");
     const priceSelect = document.getElementById("filter-price");
@@ -55,16 +57,183 @@ document.addEventListener("DOMContentLoaded", () => {
     const emptyState = document.getElementById("empty-state");
     const resetFiltersBtn = document.getElementById("reset-filters-btn");
     const pagination = document.getElementById("pagination");
-    const pageCount = Math.max(1, ...cards.map((card) => Number(card.dataset.page) || 1));
 
     const categoryFromUrl = new URLSearchParams(window.location.search).get("category");
     let activeCategory = Array.from(pillButtons).some((button) => button.dataset.category === categoryFromUrl)
         ? categoryFromUrl
         : "all";
     let currentPage = 1;
+    let cards = [];
+    let hasLoaded = false;
+
     pillButtons.forEach((button) => {
         button.classList.toggle("is-active", button.dataset.category === activeCategory);
     });
+
+    function normalizeText(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+
+    function categoryForType(type) {
+        const normalized = normalizeText(type);
+        if (normalized.includes("personnalis")) return "personnalisees";
+        if (normalized.includes("poudre")) return "poudre";
+        if (normalized.includes("fondant")) return "fondants";
+        if (normalized.includes("sachet")) return "sachets";
+        if (normalized.includes("diffuseur")) return "diffuseurs";
+        if (normalized.includes("accessoire")) return "accessoires";
+        if (normalized.includes("bougie")) return "bougies";
+        return "autre";
+    }
+
+    function scentForProduct(product) {
+        const text = normalizeText(`${product.nom} ${product.type} ${product.description}`);
+        if (text.includes("exotique") || text.includes("monoi") || text.includes("tahiti") || text.includes("vanille")) {
+            return "exotique";
+        }
+        if (text.includes("cocooning") || text.includes("coton") || text.includes("linge")) {
+            return "cocooning";
+        }
+        if (text.includes("fruite") || text.includes("fruit") || text.includes("fraise") || text.includes("framboise")) {
+            return "fruite";
+        }
+        if (
+            text.includes("floral") ||
+            text.includes("fleur") ||
+            text.includes("oranger") ||
+            text.includes("rose") ||
+            text.includes("lavande")
+        ) {
+            return "floral";
+        }
+        if (text.includes("boise") || text.includes("bois") || text.includes("santal") || text.includes("ambre") || text.includes("cedre")) {
+            return "boise";
+        }
+        return "all";
+    }
+
+    function imageForType(type) {
+        const normalizedType = normalizeText(type);
+        if (normalizedType.includes("personnalis")) return "/static/img/bougie2.jpg";
+        if (normalizedType.includes("fondant")) return "/static/img/Fondant1.jpg";
+        if (normalizedType.includes("sachet") || normalizedType.includes("poudre")) {
+            return "/static/img/sachet1.jpg";
+        }
+        if (normalizedType.includes("diffuseur")) return "/static/img/hero-bougie.jpg";
+        if (normalizedType.includes("bougie")) return "/static/img/bougie1.jpg";
+        return "/static/img/photo-produit.jpg";
+    }
+
+    function resolveProductImage(product) {
+        const route = typeof product.image === "string" ? product.image.trim() : "";
+        if (!route) return imageForType(product.type);
+        if (route.startsWith("/static/img/") || route.startsWith("http://") || route.startsWith("https://")) {
+            return route;
+        }
+        if (route.startsWith("static/img/")) {
+            return `/${route}`;
+        }
+        if (!route.includes("/")) {
+            return `/static/img/${route}`;
+        }
+        return imageForType(product.type);
+    }
+
+    function createProductCard(product, index) {
+        if (
+            !product ||
+            typeof product.nom !== "string" ||
+            typeof product.type !== "string" ||
+            typeof product.description !== "string" ||
+            !Number.isFinite(Number(product.prix))
+        ) {
+            throw new Error("L’API a renvoyé un produit avec des données invalides.");
+        }
+
+        const priceValue = Number(product.prix);
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.dataset.id = String(product.id ?? index + 1);
+        card.dataset.category = categoryForType(product.type);
+        card.dataset.scent = scentForProduct(product);
+        card.dataset.price = String(priceValue);
+        card.dataset.order = String(index + 1);
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "product-img-wrap";
+        const image = document.createElement("img");
+        image.src = resolveProductImage(product);
+        image.alt = product.nom;
+        image.addEventListener("error", () => {
+            image.src = imageForType(product.type);
+        }, { once: true });
+        imageWrap.append(image);
+
+        const category = document.createElement("p");
+        category.className = "product-cat";
+        category.textContent = product.type.toLocaleUpperCase("fr-FR");
+
+        const name = document.createElement("h2");
+        name.textContent = product.nom;
+
+        const description = document.createElement("p");
+        description.className = "product-desc";
+        description.textContent = product.description;
+
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = new Intl.NumberFormat("fr-FR", {
+            style: "currency",
+            currency: "EUR",
+        }).format(priceValue);
+
+        const addButton = document.createElement("button");
+        addButton.type = "button";
+        addButton.className = "btn btn-outline btn-full add-to-cart";
+        addButton.dataset.product = product.nom;
+        addButton.dataset.price = String(priceValue);
+
+        const labelDesktop = document.createElement("span");
+        labelDesktop.className = "label-desktop";
+        labelDesktop.textContent = "Ajouter au panier";
+
+        const labelMobile = document.createElement("span");
+        labelMobile.className = "label-mobile";
+        labelMobile.textContent = "Ajouter";
+
+        addButton.append(labelDesktop, labelMobile);
+        card.append(imageWrap, category, name, description, price, addButton);
+        return card;
+    }
+
+    function showStatus(message, { retry = false } = {}) {
+        if (!productsStatus) return;
+        const text = document.createElement("p");
+        text.textContent = message;
+        const nodes = [text];
+
+        if (retry) {
+            const retryButton = document.createElement("button");
+            retryButton.type = "button";
+            retryButton.className = "btn btn-outline";
+            retryButton.textContent = "Réessayer";
+            retryButton.addEventListener("click", loadProducts);
+            nodes.push(retryButton);
+        }
+
+        productsStatus.replaceChildren(...nodes);
+        productsStatus.hidden = false;
+    }
+
+    function hideStatus() {
+        if (!productsStatus) return;
+        productsStatus.hidden = true;
+        productsStatus.replaceChildren();
+    }
 
     function matchesPrice(price, range) {
         if (range === "all") return true;
@@ -74,11 +243,52 @@ document.addEventListener("DOMContentLoaded", () => {
         return true;
     }
 
+    function renderPagination(totalPages) {
+        if (!pagination) return;
+        if (totalPages <= 1) {
+            pagination.hidden = true;
+            pagination.replaceChildren();
+            return;
+        }
+
+        const buttons = [];
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-btn page-prev";
+        prevBtn.dataset.action = "prev";
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.textContent = "← Précédent";
+        buttons.push(prevBtn);
+
+        for (let page = 1; page <= totalPages; page += 1) {
+            const pageBtn = document.createElement("button");
+            pageBtn.type = "button";
+            pageBtn.className = `page-btn${page === currentPage ? " is-active" : ""}`;
+            pageBtn.dataset.page = String(page);
+            pageBtn.textContent = String(page);
+            buttons.push(pageBtn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-btn page-next";
+        nextBtn.dataset.action = "next";
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.textContent = "Suivant →";
+        buttons.push(nextBtn);
+
+        pagination.replaceChildren(...buttons);
+        pagination.hidden = false;
+    }
+
     function applyFilters() {
+        if (!grid || !hasLoaded) return;
+
         const scent = scentSelect?.value || "all";
         const priceRange = priceSelect?.value || "all";
         const sortBy = sortSelect?.value || "featured";
-        const query = (searchInput?.value || "").trim().toLowerCase();
+        const query = normalizeText(searchInput?.value || "");
 
         const sorted = [...cards].sort((a, b) => {
             const priceA = parseFloat(a.dataset.price);
@@ -93,43 +303,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
         sorted.forEach((card) => grid.appendChild(card));
 
-        const isDefaultState =
-            activeCategory === "all" &&
-            scent === "all" &&
-            priceRange === "all" &&
-            query === "";
-
-        let visibleCount = 0;
-
-        sorted.forEach((card) => {
+        const matchingCards = sorted.filter((card) => {
             const catMatch = activeCategory === "all" || card.dataset.category === activeCategory;
             const scentMatch = scent === "all" || card.dataset.scent === scent;
             const priceMatch = matchesPrice(parseFloat(card.dataset.price), priceRange);
-            const textMatch = query === "" || card.textContent.toLowerCase().includes(query);
-            const pageMatch = !isDefaultState || Number(card.dataset.page) === currentPage;
+            const textMatch = query === "" || normalizeText(card.textContent).includes(query);
+            return catMatch && scentMatch && priceMatch && textMatch;
+        });
 
-            const show = catMatch && scentMatch && priceMatch && textMatch && pageMatch;
-            card.hidden = !show;
-            if (show) visibleCount++;
+        const totalPages = Math.max(1, Math.ceil(matchingCards.length / ITEMS_PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const pageSet = new Set(matchingCards.slice(startIndex, startIndex + ITEMS_PER_PAGE));
+
+        sorted.forEach((card) => {
+            card.hidden = !pageSet.has(card);
         });
 
         if (resultsCount) {
-            if (isDefaultState) {
-                resultsCount.textContent = `${cards.length} produits`;
-            } else {
-                resultsCount.textContent = `${visibleCount} produit${visibleCount > 1 ? "s" : ""}`;
-            }
+            resultsCount.textContent = `${matchingCards.length} produit${matchingCards.length > 1 ? "s" : ""}`;
         }
 
-        if (emptyState) emptyState.hidden = visibleCount > 0;
-        if (pagination) pagination.hidden = !isDefaultState;
-        pagination?.querySelectorAll(".page-btn[data-page]").forEach((pageButton) => {
-            pageButton.classList.toggle("is-active", Number(pageButton.dataset.page) === currentPage);
-        });
-        const prevBtn = pagination?.querySelector(".page-prev");
-        const nextBtn = pagination?.querySelector(".page-next");
-        if (prevBtn) prevBtn.disabled = currentPage === 1;
-        if (nextBtn) nextBtn.disabled = currentPage === pageCount;
+        if (emptyState) {
+            emptyState.hidden = cards.length === 0 || matchingCards.length > 0;
+        }
+
+        renderPagination(totalPages);
+    }
+
+    async function loadProducts() {
+        if (!grid) return;
+
+        hasLoaded = false;
+        cards = [];
+        grid.replaceChildren();
+        grid.setAttribute("aria-busy", "true");
+        if (emptyState) emptyState.hidden = true;
+        if (pagination) pagination.hidden = true;
+        if (resultsCount) resultsCount.textContent = "Chargement des produits…";
+        showStatus("Chargement des produits…");
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/produits`);
+            if (!response.ok) {
+                throw new Error(`L’API produits a répondu avec le statut ${response.status}.`);
+            }
+
+            const products = await response.json();
+            if (!Array.isArray(products)) {
+                throw new Error("L’API produits a renvoyé une réponse invalide.");
+            }
+
+            cards = products.map((product, index) => createProductCard(product, index));
+            grid.replaceChildren(...cards);
+            hasLoaded = true;
+
+            if (cards.length === 0) {
+                if (resultsCount) resultsCount.textContent = "0 produit";
+                showStatus("Aucun produit n’est disponible pour le moment.");
+            } else {
+                hideStatus();
+                applyFilters();
+            }
+        } catch (error) {
+            console.error("Impossible de charger les produits depuis l’API.", error);
+            if (resultsCount) resultsCount.textContent = "0 produit";
+            showStatus("Les produits n’ont pas pu être chargés. Vérifiez que l’API est démarrée.", {
+                retry: true,
+            });
+        } finally {
+            grid.removeAttribute("aria-busy");
+        }
     }
 
     pillButtons.forEach((btn) => {
@@ -142,10 +387,27 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    scentSelect?.addEventListener("change", applyFilters);
-    priceSelect?.addEventListener("change", applyFilters);
-    sortSelect?.addEventListener("change", applyFilters);
-    searchInput?.addEventListener("input", applyFilters);
+    scentSelect?.addEventListener("change", () => {
+        currentPage = 1;
+        applyFilters();
+    });
+    priceSelect?.addEventListener("change", () => {
+        currentPage = 1;
+        applyFilters();
+    });
+    sortSelect?.addEventListener("change", () => {
+        currentPage = 1;
+        applyFilters();
+    });
+    searchInput?.addEventListener("input", () => {
+        currentPage = 1;
+        applyFilters();
+    });
+    searchClear?.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        currentPage = 1;
+        applyFilters();
+    });
 
     resetFiltersBtn?.addEventListener("click", () => {
         activeCategory = "all";
@@ -159,14 +421,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     pagination?.addEventListener("click", (e) => {
+        if (!(e.target instanceof Element)) return;
         const btn = e.target.closest(".page-btn");
         if (!btn || btn.disabled) return;
 
+        const totalPages = pagination.querySelectorAll(".page-btn[data-page]").length;
         if (btn.dataset.page) {
             currentPage = Number(btn.dataset.page);
         } else if (btn.dataset.action === "prev" && currentPage > 1) {
             currentPage -= 1;
-        } else if (btn.dataset.action === "next" && currentPage < pageCount) {
+        } else if (btn.dataset.action === "next" && currentPage < totalPages) {
             currentPage += 1;
         }
 
@@ -174,7 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector(".shop-header")?.scrollIntoView({ behavior: "smooth" });
     });
 
-    applyFilters();
+    loadProducts();
 
     let cartCount = 0;
     const cartBadge = document.getElementById("cart-count");
@@ -191,16 +455,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 2600);
     }
 
-    document.querySelectorAll(".add-to-cart").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            cartCount += 1;
-            if (cartBadge) {
-                cartBadge.textContent = String(cartCount);
-                cartBadge.hidden = false;
-            }
-            const name = btn.dataset.product || "Produit";
-            showToast(`« ${name} » a été ajouté à votre panier.`);
-        });
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const btn = event.target.closest(".add-to-cart");
+        if (!btn) return;
+
+        cartCount += 1;
+        if (cartBadge) {
+            cartBadge.textContent = String(cartCount);
+            cartBadge.hidden = false;
+        }
+        const name = btn.dataset.product || "Produit";
+        showToast(`« ${name} » a été ajouté à votre panier.`);
     });
 
     document.querySelectorAll(".footer-heading").forEach((heading) => {
