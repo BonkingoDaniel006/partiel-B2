@@ -26,16 +26,16 @@
                 </svg>
             </button>
 
-            <a href="/" class="logo" aria-label="Vic &amp; Mel - Accueil">
-                <img src="/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            <a href="/templates/index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
             </a>
 
             <nav class="desktop-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="/boutique">Boutique</a></li>
-                    <li><a href="/atelier-entreprises">Ateliers</a></li>
-                    <li><a href="/notre-histoire">Notre histoire</a></li>
-                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/templates/boutique.html">Boutique</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Ateliers</a></li>
+                    <li><a href="/templates/histoire.html">Notre histoire</a></li>
+                    <li><a href="/templates/contact.html">Contact</a></li>
                 </ul>
             </nav>
 
@@ -47,20 +47,20 @@
                     </svg>
                 </button>
 
-                <a href="/compte" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
+                <a href="/templates/compte.html" class="icon-btn hide-mobile" aria-label="Mon compte" title="Mon compte">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </a>
 
-                <a href="/panier" class="icon-btn" aria-label="Panier" title="Panier">
+                <a href="/templates/panier.html" class="icon-btn" aria-label="Panier" title="Panier">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
                         <path d="M3 6h18"></path>
                         <path d="M16 10a4 4 0 0 1-8 0"></path>
                     </svg>
-                    <span class="cart-badge" id="header-cart-badge">3</span>
+                    <span class="cart-badge" id="header-cart-badge" hidden>0</span>
                 </a>
             </div>
         </div>
@@ -79,25 +79,25 @@
             <nav aria-label="Navigation mobile">
                 <ul class="mobile-nav-list">
                     <li>
-                        <a href="/boutique" class="mobile-nav-link">
+                        <a href="/templates/boutique.html" class="mobile-nav-link">
                             <span>Boutique</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/atelier-entreprises" class="mobile-nav-link">
+                        <a href="/templates/atelier&amp;entreprise.html" class="mobile-nav-link">
                             <span>Ateliers &amp; entreprises</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/notre-histoire" class="mobile-nav-link">
+                        <a href="/templates/histoire.html" class="mobile-nav-link">
                             <span>Notre histoire</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/contact" class="mobile-nav-link">
+                        <a href="/templates/contact.html" class="mobile-nav-link">
                             <span>Contact</span>
                             <span class="chevron">›</span>
                         </a>
@@ -113,7 +113,7 @@
                     </svg>
                     <span>Rechercher un produit</span>
                 </button>
-                <a href="/compte" class="mobile-action-item">
+                <a href="/templates/compte.html" class="mobile-action-item">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
@@ -127,7 +127,7 @@
             <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
             <h3>Un atelier bougie pour votre équipe</h3>
             <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
-            <a href="/atelier-entreprises#devis" class="btn btn-primary btn-full">Organiser un atelier</a>
+            <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-primary btn-full">Organiser un atelier</a>
         </div>
     </div>
 
@@ -165,58 +165,25 @@
             <div class="container cart-layout">
                 <!-- Colonne gauche : Liste des articles -->
                 <div class="cart-main">
-                    <h1 class="cart-title" id="cart-heading">Votre panier (3 articles)</h1>
+                    <h1 class="cart-title" id="cart-heading">Votre panier (0 article)</h1>
 
-                    <div class="cart-items" id="cart-items">
-                        <!-- Article 1 -->
-                        <article class="cart-item" data-id="1" data-unit-price="24.00">
-                            <div class="cart-item-img">
-                                <img src="/img/produit-monoi.jpg" alt="Bougie Monoï de Tahiti">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-meta">
-                                    <h2 class="cart-item-name">Monoï de Tahiti</h2>
-                                    <p class="cart-item-desc">Pot verre 190 g</p>
-                                </div>
-                                <button type="button" class="remove-btn" aria-label="Retirer Monoï de Tahiti">Retirer</button>
-                            </div>
-                            <div class="qty-control" aria-label="Quantité pour Monoï de Tahiti">
-                                <button type="button" class="qty-btn qty-minus" aria-label="Diminuer la quantité">−</button>
-                                <span class="qty-value">1</span>
-                                <button type="button" class="qty-btn qty-plus" aria-label="Augmenter la quantité">+</button>
-                            </div>
-                            <div class="cart-item-price">24,00 €</div>
-                        </article>
+                    <div class="cart-items" id="cart-items"></div>
 
-                        <!-- Article 2 -->
-                        <article class="cart-item" data-id="3" data-unit-price="1.50">
-                            <div class="cart-item-img">
-                                <img src="/img/produit-cocooning.jpg" alt="Fondant Ambiance Cocooning">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-meta">
-                                    <h2 class="cart-item-name">Ambiance Cocooning</h2>
-                                    <p class="cart-item-desc">Fondant 10 g</p>
-                                </div>
-                                <button type="button" class="remove-btn" aria-label="Retirer Ambiance Cocooning">Retirer</button>
-                            </div>
-                            <div class="qty-control" aria-label="Quantité pour Ambiance Cocooning">
-                                <button type="button" class="qty-btn qty-minus" aria-label="Diminuer la quantité">−</button>
-                                <span class="qty-value">2</span>
-                                <button type="button" class="qty-btn qty-plus" aria-label="Augmenter la quantité">+</button>
-                            </div>
-                            <div class="cart-item-price">3,00 €</div>
-                        </article>
+                    <!-- Confirmation de commande -->
+                    <div class="order-confirmation" id="order-confirmation" hidden>
+                        <h2 id="order-confirm-title">Commande enregistrée</h2>
+                        <p id="order-confirm-details"></p>
+                        <a href="/templates/compte.html" class="btn btn-primary">Voir ma commande dans Mon compte</a>
                     </div>
 
                     <!-- État panier vide -->
                     <div class="empty-cart" id="empty-cart" hidden>
                         <h2>Votre panier est vide</h2>
                         <p>Découvrez nos bougies artisanales, fondants et diffuseurs coulés à la main à Lambersart.</p>
-                        <a href="/boutique" class="btn btn-primary">Découvrir la boutique</a>
+                        <a href="/templates/boutique.html" class="btn btn-primary">Découvrir la boutique</a>
                     </div>
 
-                    <a href="/boutique" class="continue-link">← Continuer mes achats</a>
+                    <a href="/templates/boutique.html" class="continue-link">← Continuer mes achats</a>
                 </div>
 
                 <!-- Colonne droite : Récapitulatif -->
@@ -225,7 +192,7 @@
 
                     <div class="summary-row">
                         <span class="label">Sous-total</span>
-                        <span class="value" id="subtotal-value">27,00 €</span>
+                        <span class="value" id="subtotal-value">0,00 €</span>
                     </div>
 
                     <div class="summary-row">
@@ -235,7 +202,7 @@
 
                     <div class="summary-row" id="discount-row" hidden>
                         <span class="label">Réduction</span>
-                        <span class="value" id="discount-value" style="color: var(--gold-accent);">− 0,00 €</span>
+                        <span class="value" id="discount-value">− 0,00 €</span>
                     </div>
 
                     <div class="summary-group">
@@ -258,11 +225,17 @@
 
                     <div class="summary-total">
                         <span class="label">Total TTC</span>
-                        <span class="value" id="total-value">27,00 €</span>
+                        <span class="value" id="total-value">0,00 €</span>
                     </div>
 
                     <button type="button" class="btn btn-primary btn-full" id="checkout-btn">Valider mon panier →</button>
-                    <p class="summary-note">Commande possible sans créer de compte.</p>
+
+                    <div class="checkout-auth-box" id="checkout-auth-box" hidden>
+                        <p>Connectez-vous ou créez un compte pour finaliser votre commande. Votre panier reste conservé.</p>
+                        <a href="/templates/authentification.html?redirect=panier" class="btn btn-primary btn-full">Se connecter / Créer un compte</a>
+                    </div>
+
+                    <p class="summary-note">Panier accessible sans connexion · Connexion requise pour valider votre commande.</p>
                 </aside>
             </div>
         </section>
@@ -330,8 +303,8 @@
     <footer class="site-footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a href="/" class="footer-logo" aria-label="Vic &amp; Mel">
-                    <img src="/img/logo.png" alt="Vic &amp; Mel">
+                <a href="/templates/index.html" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/static/img/logo.png" alt="Vic &amp; Mel">
                 </a>
                 <p>Bougies artisanales coulées à la main près de Lille.</p>
             </div>
@@ -342,10 +315,10 @@
                     <span class="footer-chevron">›</span>
                 </button>
                 <ul class="footer-links">
-                    <li><a href="/boutique">Bougies</a></li>
-                    <li><a href="/boutique">Fondants</a></li>
-                    <li><a href="/boutique">Diffuseurs</a></li>
-                    <li><a href="/boutique">Accessoires</a></li>
+                    <li><a href="/templates/boutique.html?category=bougies#catalogue">Bougies</a></li>
+                    <li><a href="/templates/boutique.html?category=fondants#catalogue">Fondants</a></li>
+                    <li><a href="/templates/boutique.html?category=diffuseurs#catalogue">Diffuseurs</a></li>
+                    <li><a href="/templates/boutique.html?category=accessoires#catalogue">Accessoires</a></li>
                 </ul>
             </div>
 
@@ -355,10 +328,10 @@
                     <span class="footer-chevron">›</span>
                 </button>
                 <ul class="footer-links">
-                    <li><a href="/atelier-entreprises">Atelier découverte</a></li>
-                    <li><a href="/atelier-entreprises#offres">Bougies personnalisées</a></li>
-                    <li><a href="/atelier-entreprises">Atelier en entreprise</a></li>
-                    <li><a href="/atelier-entreprises#devis">Réserver un atelier</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Atelier découverte</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#offres">Bougies personnalisées</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Atelier en entreprise</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#devis">Réserver un atelier</a></li>
                 </ul>
             </div>
 
@@ -392,6 +365,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="/static/js/panier.js"></script>
+    <script src="/static/js/api.js" defer></script>
+    <script src="/static/js/panier.js" defer></script>
 </body>
 </html>

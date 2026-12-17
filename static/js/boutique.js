@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const API_BASE_URL = window.location.port === "8080" ? "" : "http://localhost:8080";
+    const api = window.VicetmelApi;
+    api?.syncCartBadge();
+    const API_BASE_URL = api ? api.API_BASE_URL : (window.location.port === "8080" ? "" : "http://localhost:8080");
     const ITEMS_PER_PAGE = 8;
 
     const menuToggle = document.getElementById("menu-toggle");
@@ -129,18 +131,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function resolveProductImage(product) {
+        const fallback = imageForType(product.type);
+        if (api) {
+            return api.resolveSafeImage(product.image, fallback);
+        }
         const route = typeof product.image === "string" ? product.image.trim() : "";
-        if (!route) return imageForType(product.type);
-        if (route.startsWith("/static/img/") || route.startsWith("http://") || route.startsWith("https://")) {
-            return route;
-        }
-        if (route.startsWith("static/img/")) {
-            return `/${route}`;
-        }
-        if (!route.includes("/")) {
-            return `/static/img/${route}`;
-        }
-        return imageForType(product.type);
+        if (!route || route.includes("..")) return fallback;
+        if (/^\/static\/img\/[A-Za-z0-9._-]+$/.test(route)) return route;
+        if (/^static\/img\/[A-Za-z0-9._-]+$/.test(route)) return `/${route}`;
+        if (!route.includes("/") && /^[A-Za-z0-9._-]+$/.test(route)) return `/static/img/${route}`;
+        return fallback;
     }
 
     function createProductCard(product, index) {
@@ -166,7 +166,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const imageWrap = document.createElement("div");
         imageWrap.className = "product-img-wrap";
         const image = document.createElement("img");
-        image.src = resolveProductImage(product);
+        const safeImage = resolveProductImage(product);
+        image.src = safeImage;
         image.alt = product.nom;
         image.addEventListener("error", () => {
             image.src = imageForType(product.type);
@@ -194,8 +195,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const addButton = document.createElement("button");
         addButton.type = "button";
         addButton.className = "btn btn-outline btn-full add-to-cart";
+        addButton.dataset.id = String(product.id ?? "");
         addButton.dataset.product = product.nom;
+        addButton.dataset.description = product.description;
         addButton.dataset.price = String(priceValue);
+        addButton.dataset.image = safeImage;
 
         const labelDesktop = document.createElement("span");
         labelDesktop.className = "label-desktop";
@@ -460,12 +464,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = event.target.closest(".add-to-cart");
         if (!btn) return;
 
-        cartCount += 1;
-        if (cartBadge) {
-            cartBadge.textContent = String(cartCount);
-            cartBadge.hidden = false;
-        }
         const name = btn.dataset.product || "Produit";
+        if (api && btn.dataset.id) {
+            api.addToCart({
+                id: Number(btn.dataset.id),
+                nom: name,
+                description: btn.dataset.description || "",
+                prix: Number(btn.dataset.price),
+                image: btn.dataset.image,
+            });
+        } else {
+            cartCount += 1;
+            if (cartBadge) {
+                cartBadge.textContent = String(cartCount);
+                cartBadge.hidden = false;
+            }
+        }
         showToast(`« ${name} » a été ajouté à votre panier.`);
     });
 

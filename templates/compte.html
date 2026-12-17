@@ -26,16 +26,16 @@
                 </svg>
             </button>
 
-            <a href="/" class="logo" aria-label="Vic &amp; Mel - Accueil">
-                <img src="/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
+            <a href="/templates/index.html" class="logo" aria-label="Vic &amp; Mel - Accueil">
+                <img src="/static/img/logo.png" alt="Vic &amp; Mel — Les sens de l'odorat">
             </a>
 
             <nav class="desktop-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="/boutique">Boutique</a></li>
-                    <li><a href="/atelier-entreprises">Ateliers</a></li>
-                    <li><a href="/notre-histoire">Notre histoire</a></li>
-                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/templates/boutique.html">Boutique</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Ateliers</a></li>
+                    <li><a href="/templates/histoire.html">Notre histoire</a></li>
+                    <li><a href="/templates/contact.html">Contact</a></li>
                 </ul>
             </nav>
 
@@ -47,19 +47,20 @@
                     </svg>
                 </button>
 
-                <a href="/compte" class="icon-btn hide-mobile is-active" aria-label="Mon compte" title="Mon compte" aria-current="page">
+                <a href="/templates/compte.html" class="icon-btn hide-mobile is-active" aria-label="Mon compte" title="Mon compte" aria-current="page">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </a>
 
-                <a href="/panier" class="icon-btn" aria-label="Panier" title="Panier">
+                <a href="/templates/panier.html" class="icon-btn" aria-label="Panier" title="Panier">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
                         <path d="M3 6h18"></path>
                         <path d="M16 10a4 4 0 0 1-8 0"></path>
                     </svg>
+                    <span class="cart-badge" id="cart-count" hidden>0</span>
                 </a>
             </div>
         </div>
@@ -78,25 +79,25 @@
             <nav aria-label="Navigation mobile">
                 <ul class="mobile-nav-list">
                     <li>
-                        <a href="/boutique" class="mobile-nav-link">
+                        <a href="/templates/boutique.html" class="mobile-nav-link">
                             <span>Boutique</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/atelier-entreprises" class="mobile-nav-link">
+                        <a href="/templates/atelier&amp;entreprise.html" class="mobile-nav-link">
                             <span>Ateliers &amp; entreprises</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/notre-histoire" class="mobile-nav-link">
+                        <a href="/templates/histoire.html" class="mobile-nav-link">
                             <span>Notre histoire</span>
                             <span class="chevron">›</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/contact" class="mobile-nav-link">
+                        <a href="/templates/contact.html" class="mobile-nav-link">
                             <span>Contact</span>
                             <span class="chevron">›</span>
                         </a>
@@ -112,7 +113,7 @@
                     </svg>
                     <span>Rechercher un produit</span>
                 </button>
-                <a href="/compte" class="mobile-action-item">
+                <a href="/templates/compte.html" class="mobile-action-item">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
@@ -126,7 +127,7 @@
             <p class="eyebrow">ATELIERS &amp; PRIVATISATION</p>
             <h3>Un atelier bougie pour votre équipe</h3>
             <p>1 à 3 heures de création conviviale à Lambersart ou dans vos locaux.</p>
-            <a href="/atelier-entreprises#devis" class="btn btn-primary btn-full">Organiser un atelier</a>
+            <a href="/templates/atelier&amp;entreprise.html#devis" class="btn btn-primary btn-full">Organiser un atelier</a>
         </div>
     </div>
 
@@ -135,7 +136,7 @@
         <div class="breadcrumb-bar">
             <div class="container">
                 <nav class="breadcrumb" aria-label="Fil d'Ariane">
-                    <a href="/">Accueil</a>
+                    <a href="/templates/index.html">Accueil</a>
                     <span aria-hidden="true">›</span>
                     <span>Mon compte</span>
                 </nav>
@@ -144,7 +145,7 @@
 
         <section class="account-intro">
             <div class="container">
-                <h1 id="greeting-title">Bonjour Camille</h1>
+                <h1 id="greeting-title">Mon compte</h1>
                 <p>Retrouvez vos commandes, vos adresses et vos informations personnelles.</p>
             </div>
         </section>
@@ -168,31 +169,25 @@
                         <div class="card-header-row">
                             <div>
                                 <p class="eyebrow">DERNIÈRE COMMANDE</p>
-                                <h2 class="order-number">N° VM-2026-0142 · 12 décembre 2026</h2>
+                                <h2 class="order-number" id="latest-order-title">Chargement de vos commandes…</h2>
                             </div>
-                            <span class="status-badge">PRÊTE AU RETRAIT</span>
+                            <span class="status-badge" id="latest-order-status" hidden></span>
                         </div>
 
-                        <div class="order-lines">
-                            <div class="order-line">
-                                <span class="order-line-name"><strong>1 ×</strong>Bougie 190 g · Monoï de Tahiti</span>
-                                <span class="order-line-price">24,00 €</span>
-                            </div>
-                            <div class="order-line">
-                                <span class="order-line-name"><strong>2 ×</strong>Fondant 10 g · Ambiance Cocooning</span>
-                                <span class="order-line-price">3,00 €</span>
-                            </div>
+                        <div class="order-lines" id="latest-order-lines"></div>
+                        <p class="orders-empty" id="orders-empty" hidden>Vous n'avez pas encore passé de commande.</p>
+
+                        <div class="order-total-row" id="latest-order-total-row" hidden>
+                            <span class="label" id="latest-order-total-label">Total TTC</span>
+                            <span class="value" id="latest-order-total">0,00 €</span>
                         </div>
 
-                        <div class="order-total-row">
-                            <span class="label">Total TTC · retrait gratuit à Lambersart</span>
-                            <span class="value">27,00 €</span>
-                        </div>
-
-                        <div class="order-actions">
+                        <div class="order-actions" id="order-actions" hidden>
                             <button type="button" class="btn btn-outline btn-sm" id="view-order-btn">Voir le détail →</button>
                             <button type="button" class="text-link" id="all-orders-btn">Toutes mes commandes →</button>
                         </div>
+
+                        <div class="order-history-list" id="order-history-list" hidden></div>
                     </article>
 
                     <!-- Grille Mes informations / Adresse & RGPD -->
@@ -204,23 +199,25 @@
                             <form class="info-form" id="info-form" novalidate>
                                 <div class="form-field">
                                     <label for="first-name">Prénom</label>
-                                    <input type="text" id="first-name" name="firstName" value="Camille" required>
+                                    <input type="text" id="first-name" name="firstName" required autocomplete="given-name">
                                 </div>
 
                                 <div class="form-field">
                                     <label for="last-name">Nom</label>
-                                    <input type="text" id="last-name" name="lastName" value="Martin" required>
+                                    <input type="text" id="last-name" name="lastName" required autocomplete="family-name">
                                 </div>
 
                                 <div class="form-field">
                                     <label for="email">Adresse e-mail</label>
-                                    <input type="email" id="email" name="email" value="camille.martin@exemple.fr" required>
+                                    <input type="email" id="email" name="email" required autocomplete="email">
                                 </div>
 
                                 <div class="form-field">
                                     <label for="phone">Téléphone (facultatif)</label>
-                                    <input type="tel" id="phone" name="phone" value="06 00 00 00 00">
+                                    <input type="tel" id="phone" name="phone" autocomplete="tel">
                                 </div>
+
+                                <p class="form-error" id="info-error" hidden></p>
 
                                 <button type="submit" class="btn btn-primary btn-full">
                                     <span>Enregistrer</span>
@@ -235,19 +232,58 @@
                                     <button type="button" class="text-link text-link-underline" id="change-password-btn">Modifier mon mot de passe</button>
                                 </div>
                             </form>
+
+                            <form class="inline-subform" id="password-form" novalidate hidden>
+                                <div class="form-field">
+                                    <label for="current-password">Mot de passe actuel</label>
+                                    <input type="password" id="current-password" name="currentPassword" required autocomplete="current-password">
+                                </div>
+                                <div class="form-field">
+                                    <label for="new-password">Nouveau mot de passe (12 caractères min., 1 chiffre)</label>
+                                    <input type="password" id="new-password" name="newPassword" required minlength="12" autocomplete="new-password">
+                                </div>
+                                <div class="form-field">
+                                    <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+                                    <input type="password" id="confirm-password" name="confirmPassword" required minlength="12" autocomplete="new-password">
+                                </div>
+                                <p class="form-error" id="password-error" hidden></p>
+                                <div class="subform-actions">
+                                    <button type="submit" class="btn btn-primary btn-sm">Valider</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="cancel-password-btn">Annuler</button>
+                                </div>
+                            </form>
                         </article>
 
                         <!-- Adresse de livraison & Mes données -->
                         <article class="account-card" id="section-addresses">
                             <div class="address-block">
                                 <h2>Adresse de livraison</h2>
-                                <p id="address-display">
-                                    Camille Martin<br>
-                                    12 rue des Exemples<br>
-                                    59000 Lille<br>
-                                    France
-                                </p>
+                                <p id="address-display">Aucune adresse enregistrée.</p>
                                 <button type="button" class="text-link text-link-underline" id="edit-address-btn">Modifier l'adresse</button>
+
+                                <form class="inline-subform" id="address-form" novalidate hidden>
+                                    <div class="form-field">
+                                        <label for="addr-street">Rue</label>
+                                        <input type="text" id="addr-street" name="rue" required autocomplete="street-address">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="addr-postal">Code postal</label>
+                                        <input type="text" id="addr-postal" name="codePostal" required autocomplete="postal-code">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="addr-city">Ville</label>
+                                        <input type="text" id="addr-city" name="ville" required autocomplete="address-level2">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="addr-country">Pays</label>
+                                        <input type="text" id="addr-country" name="pays" value="France" required autocomplete="country-name">
+                                    </div>
+                                    <p class="form-error" id="address-error" hidden></p>
+                                    <div class="subform-actions">
+                                        <button type="submit" class="btn btn-primary btn-sm">Enregistrer l'adresse</button>
+                                        <button type="button" class="btn btn-outline btn-sm" id="cancel-address-btn">Annuler</button>
+                                    </div>
+                                </form>
                             </div>
 
                             <div class="divider"></div>
@@ -267,6 +303,18 @@
                                     </button>
                                     <button type="button" class="text-link text-link-underline text-link-danger" id="delete-account-btn">Supprimer mon compte</button>
                                 </div>
+
+                                <form class="inline-subform" id="delete-account-form" novalidate hidden>
+                                    <div class="form-field">
+                                        <label for="delete-password">Confirmez votre mot de passe pour supprimer votre compte</label>
+                                        <input type="password" id="delete-password" name="deletePassword" required autocomplete="current-password">
+                                    </div>
+                                    <p class="form-error" id="delete-error" hidden></p>
+                                    <div class="subform-actions">
+                                        <button type="submit" class="btn btn-outline btn-sm text-link-danger">Confirmer la suppression</button>
+                                        <button type="button" class="btn btn-outline btn-sm" id="cancel-delete-btn">Annuler</button>
+                                    </div>
+                                </form>
                             </div>
                         </article>
                     </div>
@@ -279,8 +327,8 @@
     <footer class="site-footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a href="/" class="footer-logo" aria-label="Vic &amp; Mel">
-                    <img src="/img/logo.png" alt="Vic &amp; Mel">
+                <a href="/templates/index.html" class="footer-logo" aria-label="Vic &amp; Mel">
+                    <img src="/static/img/logo.png" alt="Vic &amp; Mel">
                 </a>
                 <p>Bougies artisanales coulées à la main près de Lille.</p>
             </div>
@@ -291,10 +339,10 @@
                     <span class="footer-chevron">›</span>
                 </button>
                 <ul class="footer-links">
-                    <li><a href="/boutique">Bougies</a></li>
-                    <li><a href="/boutique">Fondants</a></li>
-                    <li><a href="/boutique">Diffuseurs</a></li>
-                    <li><a href="/boutique">Accessoires</a></li>
+                    <li><a href="/templates/boutique.html?category=bougies#catalogue">Bougies</a></li>
+                    <li><a href="/templates/boutique.html?category=fondants#catalogue">Fondants</a></li>
+                    <li><a href="/templates/boutique.html?category=diffuseurs#catalogue">Diffuseurs</a></li>
+                    <li><a href="/templates/boutique.html?category=accessoires#catalogue">Accessoires</a></li>
                 </ul>
             </div>
 
@@ -304,10 +352,10 @@
                     <span class="footer-chevron">›</span>
                 </button>
                 <ul class="footer-links">
-                    <li><a href="/atelier-entreprises">Atelier découverte</a></li>
-                    <li><a href="/atelier-entreprises#offres">Bougies personnalisées</a></li>
-                    <li><a href="/atelier-entreprises">Atelier en entreprise</a></li>
-                    <li><a href="/atelier-entreprises#devis">Réserver un atelier</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Atelier découverte</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#offres">Bougies personnalisées</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html">Atelier en entreprise</a></li>
+                    <li><a href="/templates/atelier&amp;entreprise.html#devis">Réserver un atelier</a></li>
                 </ul>
             </div>
 
@@ -341,6 +389,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="/static/js/compte.js"></script>
+    <script src="/static/js/api.js" defer></script>
+    <script src="/static/js/compte.js" defer></script>
 </body>
 </html>

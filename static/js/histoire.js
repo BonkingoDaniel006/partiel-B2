@@ -48,16 +48,18 @@
 
             loadMapBtn?.addEventListener("click", () => {
                 if (!mapContainer) return;
-                mapContainer.innerHTML = `
-                    <div class="map-embed">
-                        <iframe
-                            title="Carte de l'atelier boutique Vic & Mel à Lambersart"
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=3.015%2C50.642%2C3.045%2C50.658&amp;layer=mapnik&amp;marker=50.650%2C3.030"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                `;
+                const embedWrap = document.createElement("div");
+                embedWrap.className = "map-embed";
+
+                const iframe = document.createElement("iframe");
+                iframe.title = "Carte de l'atelier boutique Vic & Mel à Lambersart";
+                iframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=3.015%2C50.642%2C3.045%2C50.658&layer=mapnik&marker=50.650%2C3.030";
+                iframe.loading = "lazy";
+                iframe.referrerPolicy = "no-referrer-when-downgrade";
+                iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+
+                embedWrap.append(iframe);
+                mapContainer.replaceChildren(embedWrap);
             });
 
             // 4. Accordéons du footer sur mobile

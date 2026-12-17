@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const api = window.VicetmelApi;
+    api?.syncCartBadge();
+
     const menuToggle = document.getElementById("menu-toggle");
     const mobileDrawer = document.getElementById("mobile-drawer");
     const iconBurger = menuToggle?.querySelector(".icon-burger");
@@ -95,12 +98,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const imageWrap = document.createElement("div");
         imageWrap.className = "product-img-wrap";
         const image = document.createElement("img");
-        const imageRoute = product.image;
-        image.src = typeof imageRoute === "string" && imageRoute.startsWith("/static/img/")
-            ? imageRoute
-            : imageForType(product.type);
+        const fallbackImage = imageForType(product.type);
+        const safeImage = api
+            ? api.resolveSafeImage(product.image, fallbackImage)
+            : (typeof product.image === "string" && product.image.startsWith("/static/img/") && !product.image.includes("..")
+                ? product.image
+                : fallbackImage);
+        image.src = safeImage;
         image.addEventListener("error", () => {
-            image.src = imageForType(product.type);
+            image.src = fallbackImage;
         }, { once: true });
         image.alt = product.nom;
         imageWrap.append(image);
@@ -126,8 +132,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const addButton = document.createElement("button");
         addButton.type = "button";
         addButton.className = "btn btn-outline btn-full add-to-cart";
+        addButton.dataset.id = String(product.id ?? "");
         addButton.dataset.product = product.nom;
+        addButton.dataset.description = product.description;
         addButton.dataset.price = String(product.prix);
+        addButton.dataset.image = safeImage;
         addButton.textContent = "Ajouter au panier";
 
         card.append(imageWrap, category, name, description, price, addButton);
@@ -143,7 +152,8 @@ document.addEventListener("DOMContentLoaded", () => {
         productsStatus.hidden = false;
 
         try {
-            const response = await fetch("http://localhost:8080/api/produits/aleatoires");
+            const baseUrl = api ? api.API_BASE_URL : "http://localhost:8080";
+            const response = await fetch(`${baseUrl}/api/produits/aleatoires`);
             if (!response.ok) {
                 throw new Error(`L’API produits a répondu avec le statut ${response.status}.`);
             }
@@ -191,12 +201,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = event.target.closest(".add-to-cart");
         if (!btn) return;
 
-        cartCount += 1;
-        if (cartBadge) {
-            cartBadge.textContent = String(cartCount);
-            cartBadge.hidden = false;
-        }
         const name = btn.dataset.product || "Produit";
+        if (api && btn.dataset.id) {
+            api.addToCart({
+                id: Number(btn.dataset.id),
+                nom: name,
+                description: btn.dataset.description || "",
+                prix: Number(btn.dataset.price),
+                image: btn.dataset.image,
+            });
+        } else {
+            cartCount += 1;
+            if (cartBadge) {
+                cartBadge.textContent = String(cartCount);
+                cartBadge.hidden = false;
+            }
+        }
         showToast(`« ${name} » a été ajouté à votre panier.`);
     });
 
