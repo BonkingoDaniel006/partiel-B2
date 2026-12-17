@@ -62,6 +62,11 @@ public class CommandeService {
 
     @Transactional
     public OrderResponse createOrder(String email, CreateOrderRequest request) {
+        return toOrderResponse(createPendingOrder(email, request));
+    }
+
+    @Transactional
+    public Commande createPendingOrder(String email, CreateOrderRequest request) {
         Utilisateur utilisateur = findUser(email);
 
         Map<Long, Integer> aggregatedQuantities = new LinkedHashMap<>();
@@ -124,7 +129,7 @@ public class CommandeService {
         Commande commande = new Commande(
             numero,
             utilisateur,
-            "EN_PREPARATION",
+            "EN_ATTENTE_PAIEMENT",
             modeReception,
             appliedPromo,
             sousTotalCentimes,
@@ -135,8 +140,7 @@ public class CommandeService {
         );
         lignes.forEach(commande::ajouterLigne);
 
-        commande = commandeRepository.save(commande);
-        return toOrderResponse(commande);
+        return commandeRepository.save(commande);
     }
 
     private String buildAddressSnapshot(Utilisateur utilisateur, String modeReception) {

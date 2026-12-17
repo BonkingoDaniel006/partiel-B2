@@ -54,6 +54,12 @@ public class Commande {
     @Column(name = "adresse_livraison_snapshot", length = 400)
     private String adresseLivraisonSnapshot;
 
+    @Column(name = "stripe_payment_intent_id", unique = true, length = 120)
+    private String stripePaymentIntentId;
+
+    @Column(name = "payee_le")
+    private Instant payeeLe;
+
     @Column(name = "cree_le", nullable = false)
     private Instant creeLe = Instant.now();
 
@@ -97,6 +103,7 @@ public class Commande {
     public String getNumero() { return numero; }
     public Utilisateur getUtilisateur() { return utilisateur; }
     public String getStatut() { return statut; }
+    public void setStatut(String statut) { this.statut = statut; }
     public String getModeReception() { return modeReception; }
     public String getCodePromo() { return codePromo; }
     public Integer getSousTotalCentimes() { return sousTotalCentimes; }
@@ -104,6 +111,10 @@ public class Commande {
     public Integer getFraisLivraisonCentimes() { return fraisLivraisonCentimes; }
     public Integer getTotalCentimes() { return totalCentimes; }
     public String getAdresseLivraisonSnapshot() { return adresseLivraisonSnapshot; }
+    public String getStripePaymentIntentId() { return stripePaymentIntentId; }
+    public void setStripePaymentIntentId(String stripePaymentIntentId) { this.stripePaymentIntentId = stripePaymentIntentId; }
+    public Instant getPayeeLe() { return payeeLe; }
+    public void setPayeeLe(Instant payeeLe) { this.payeeLe = payeeLe; }
     public Instant getCreeLe() { return creeLe; }
     public List<LigneCommande> getLignes() { return lignes; }
 }

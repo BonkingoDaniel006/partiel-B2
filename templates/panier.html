@@ -135,28 +135,28 @@
         <!-- ================= STEPPER ================= -->
         <section class="stepper-section" aria-label="Étapes de la commande">
             <div class="container">
-                <div class="stepper-desktop">
-                    <div class="step is-active" aria-current="step">
+                <div class="stepper-desktop" id="checkout-stepper">
+                    <div class="step is-active" data-step="1" aria-current="step">
                         <span class="step-circle">1</span>
                         <span>Panier</span>
                     </div>
                     <div class="step-line" aria-hidden="true"></div>
-                    <div class="step">
+                    <div class="step" data-step="2">
                         <span class="step-circle">2</span>
                         <span>Livraison</span>
                     </div>
                     <div class="step-line" aria-hidden="true"></div>
-                    <div class="step">
+                    <div class="step" data-step="3">
                         <span class="step-circle">3</span>
                         <span>Paiement</span>
                     </div>
                     <div class="step-line" aria-hidden="true"></div>
-                    <div class="step">
+                    <div class="step" data-step="4">
                         <span class="step-circle">4</span>
                         <span>Confirmation</span>
                     </div>
                 </div>
-                <p class="stepper-mobile-label">ÉTAPE 1 SUR 4 · PANIER</p>
+                <p class="stepper-mobile-label" id="stepper-mobile-label">ÉTAPE 1 SUR 4 · PANIER</p>
             </div>
         </section>
 
@@ -168,6 +168,26 @@
                     <h1 class="cart-title" id="cart-heading">Votre panier (0 article)</h1>
 
                     <div class="cart-items" id="cart-items"></div>
+
+                    <!-- Paiement Stripe sécurisé (Étape 3) -->
+                    <section class="stripe-payment-panel" id="stripe-payment-panel" aria-label="Paiement sécurisé" hidden>
+                        <div class="stripe-panel-header">
+                            <div>
+                                <p class="eyebrow">PAIEMENT SÉCURISÉ · STRIPE</p>
+                                <h2>Régler votre commande</h2>
+                            </div>
+                            <span class="stripe-order-meta" id="stripe-order-meta"></span>
+                        </div>
+
+                        <form id="stripe-payment-form" novalidate>
+                            <div id="stripe-payment-element"></div>
+                            <p class="form-error" id="stripe-payment-error" role="alert" hidden></p>
+                            <div class="stripe-panel-actions">
+                                <button type="submit" class="btn btn-primary btn-full" id="stripe-submit-btn">Payer maintenant</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="stripe-cancel-btn">Modifier mon panier</button>
+                            </div>
+                        </form>
+                    </section>
 
                     <!-- Confirmation de commande -->
                     <div class="order-confirmation" id="order-confirmation" hidden>
@@ -292,7 +312,7 @@
                     </span>
                     <div class="reassurance-text">
                         <strong>Paiement sécurisé</strong>
-                        <span>CB, PayPal</span>
+                        <span>CB via Stripe</span>
                     </div>
                 </div>
             </div>
@@ -365,6 +385,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+    <script src="https://js.stripe.com/v3/" defer></script>
     <script src="/static/js/api.js" defer></script>
     <script src="/static/js/button-icons.js" defer></script>
     <script src="/static/js/panier.js" defer></script>
