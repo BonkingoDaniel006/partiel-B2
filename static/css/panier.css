@@ -666,6 +666,64 @@
             display: none;
         }
 
+        .promo-msg.is-valid {
+            color: var(--gold-accent);
+        }
+
+        .promo-msg.is-error {
+            color: #A33B2E;
+        }
+
+        #discount-value {
+            color: var(--gold-accent);
+        }
+
+        .checkout-auth-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background-color: var(--bg-cream);
+            font-size: 12px;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkout-auth-box[hidden] {
+            display: none;
+        }
+
+        .checkout-auth-box p {
+            margin: 0;
+        }
+
+        .order-confirmation {
+            margin-top: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background-color: var(--bg-white);
+        }
+
+        .order-confirmation[hidden] {
+            display: none;
+        }
+
+        .order-confirmation h2 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            color: var(--brown-dark);
+            margin-bottom: 8px;
+        }
+
+        .order-confirmation p {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
         .summary-total {
             display: flex;
             align-items: baseline;

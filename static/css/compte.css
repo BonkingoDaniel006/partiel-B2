@@ -635,6 +635,57 @@
             gap: 12px;
         }
 
+        .inline-subform {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .inline-subform[hidden] {
+            display: none;
+        }
+
+        .subform-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-error {
+            margin: 0;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--danger);
+        }
+
+        .form-error[hidden] {
+            display: none;
+        }
+
+        .orders-empty {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .order-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .order-history-list[hidden] {
+            display: none;
+        }
+
+        .order-history-item {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+
         /* ================= FOOTER ================= */
         .site-footer {
             background-color: var(--brown-dark);
