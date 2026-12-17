@@ -8,12 +8,13 @@
         accueil: "/templates/index.html",
     };
 
+    const PROD_API_BASE_URL = "https://api-vicetmel.onrender.com";
+
     function resolveApiBaseUrl() {
-        if (window.location.port === "8080") {
+        if (window.location.origin === PROD_API_BASE_URL) {
             return "";
         }
-        const host = window.location.hostname === "127.0.0.1" ? "127.0.0.1" : "localhost";
-        return `http://${host}:8080`;
+        return PROD_API_BASE_URL;
     }
 
     const API_BASE_URL = resolveApiBaseUrl();

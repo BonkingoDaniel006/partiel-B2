@@ -41,11 +41,11 @@ public class SecurityConfig {
             + "font-src 'self' https://fonts.gstatic.com; "
             + "img-src 'self' data:; "
             + "frame-src https://www.openstreetmap.org; "
-            + "connect-src 'self' http://localhost:8080 http://127.0.0.1:8080; "
+            + "connect-src 'self' https://api-vicetmel.onrender.com https://vicetmel.onrender.com; "
             + "object-src 'none'; "
             + "base-uri 'self'; "
             + "frame-ancestors 'none'; "
-            + "form-action 'self'";
+            + "form-action 'self' https://vicetmel.onrender.com https://api-vicetmel.onrender.com";
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -65,7 +65,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("http://localhost:*", "http://127.0.0.1:*"));
+        config.setAllowedOrigins(List.of("https://vicetmel.onrender.com"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN", "X-Requested-With"));
         config.setAllowCredentials(true);
@@ -80,6 +80,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfRepository.setCookiePath("/");
+        csrfRepository.setCookieCustomizer(cookie -> cookie.sameSite("None").secure(true));
 
         http
             .cors(Customizer.withDefaults())

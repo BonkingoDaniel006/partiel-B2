@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
         productsStatus.hidden = false;
 
         try {
-            const baseUrl = api ? api.API_BASE_URL : "http://localhost:8080";
+            const baseUrl = api ? api.API_BASE_URL : "https://api-vicetmel.onrender.com";
             const response = await fetch(`${baseUrl}/api/produits/aleatoires`);
             if (!response.ok) {
                 throw new Error(`L’API produits a répondu avec le statut ${response.status}.`);

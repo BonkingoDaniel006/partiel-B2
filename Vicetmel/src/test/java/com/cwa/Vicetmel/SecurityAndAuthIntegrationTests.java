@@ -311,11 +311,11 @@ class SecurityAndAuthIntegrationTests {
     }
 
     @Test
-    void corsAllowsLocalhostAndRejectsUntrustedOrigin() throws Exception {
+    void corsAllowsProductionFrontendAndRejectsUntrustedOrigin() throws Exception {
         mockMvc.perform(get("/api/produits")
-                .header("Origin", "http://localhost:5500"))
+                .header("Origin", "https://vicetmel.onrender.com"))
             .andExpect(status().isOk())
-            .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5500"))
+            .andExpect(header().string("Access-Control-Allow-Origin", "https://vicetmel.onrender.com"))
             .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
 
         mockMvc.perform(get("/api/produits")

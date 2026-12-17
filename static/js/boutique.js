@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const api = window.VicetmelApi;
     api?.syncCartBadge();
-    const API_BASE_URL = api ? api.API_BASE_URL : (window.location.port === "8080" ? "" : "http://localhost:8080");
+    const API_BASE_URL = api ? api.API_BASE_URL : "https://api-vicetmel.onrender.com";
     const ITEMS_PER_PAGE = 8;
 
     const menuToggle = document.getElementById("menu-toggle");
