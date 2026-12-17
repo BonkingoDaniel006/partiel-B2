@@ -95,7 +95,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const imageWrap = document.createElement("div");
         imageWrap.className = "product-img-wrap";
         const image = document.createElement("img");
-        image.src = imageForType(product.type);
+        const imageRoute = product.image;
+        image.src = typeof imageRoute === "string" && imageRoute.startsWith("/static/img/")
+            ? imageRoute
+            : imageForType(product.type);
+        image.addEventListener("error", () => {
+            image.src = imageForType(product.type);
+        }, { once: true });
         image.alt = product.nom;
         imageWrap.append(image);
 

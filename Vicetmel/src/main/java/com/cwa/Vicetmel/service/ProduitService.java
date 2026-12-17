@@ -58,7 +58,7 @@ public class ProduitService {
     private ProduitResponse versResponse(Produit produit) {
         return new ProduitResponse(
             produit.getId(), produit.getNom(), produit.getType(),
-            produit.getPrix(), produit.getDescription()
+            produit.getPrix(), produit.getDescription(), produit.getImage()
         );
     }
 }

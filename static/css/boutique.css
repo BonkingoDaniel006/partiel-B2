@@ -550,6 +550,24 @@ h1 {
     display: none;
 }
 
+.products-status {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.products-status[hidden] {
+    display: none;
+}
+
+.products-status p {
+    margin: 0;
+}
+
 .empty-state p {
     margin: 0 0 16px;
     color: var(--text-muted);
